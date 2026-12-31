@@ -1,619 +1,250 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-NG">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BASE HOME — Builders of Base</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>David Grateful | Websites and apps for Nigerian businesses</title>
+<meta name="description" content="Websites, online shops and apps for Nigerian businesses. Fixed prices in naira, agreed before work begins.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Paytone+One&display=swap">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { width: 100%; height: 100%; overflow: hidden; background: #0a0e1a; font-family: 'Courier New', monospace; }
-  #gameCanvas { display: block; image-rendering: pixelated; }
-  #ui { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
-
-  #hud-top { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: flex-start; }
-
-  #player-panel { background: rgba(5,10,25,0.88); border: 1px solid #1e3a5f; border-radius: 8px; padding: 10px 14px; min-width: 200px; }
-  .player-name { color: #7ec8e3; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
-  .heritage-tag { color: #4a9eff; font-size: 9px; letter-spacing: 1px; background: rgba(74,158,255,0.1); border: 1px solid rgba(74,158,255,0.3); border-radius: 3px; padding: 1px 6px; display: inline-block; margin-bottom: 8px; }
-  .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
-  .bar-label { color: #556; font-size: 9px; width: 20px; text-align: right; }
-  .bar-bg { flex: 1; height: 6px; background: rgba(255,255,255,0.07); border-radius: 3px; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 3px; transition: width 0.3s; }
-  .hp-fill { background: linear-gradient(90deg, #c0392b, #e74c3c); }
-  .stamina-fill { background: linear-gradient(90deg, #16a085, #1abc9c); }
-  .xp-fill { background: linear-gradient(90deg, #8e44ad, #9b59b6); }
-  .bar-val { color: #778; font-size: 9px; min-width: 30px; }
-
-  #minimap { background: rgba(5,10,25,0.9); border: 1px solid #1e3a5f; border-radius: 6px; padding: 6px; }
-  #minimapCanvas { display: block; border-radius: 3px; }
-  .minimap-label { color: #445; font-size: 8px; text-align: center; margin-top: 4px; letter-spacing: 1px; }
-
-  #faction-panel { background: rgba(5,10,25,0.88); border: 1px solid #1e3a5f; border-radius: 8px; padding: 10px 14px; text-align: right; }
-  .faction-title { color: #4a9eff; font-size: 9px; letter-spacing: 2px; margin-bottom: 4px; }
-  .faction-name { color: #7ec8e3; font-size: 12px; font-weight: bold; }
-  .rep-row { color: #556; font-size: 9px; margin-top: 4px; }
-  .rep-val { color: #f39c12; }
-
-  #hud-bottom { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  #skill-bar { display: flex; gap: 6px; }
-  .skill-slot { width: 44px; height: 44px; background: rgba(5,10,25,0.88); border: 1px solid #1e3a5f; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
-  .skill-slot.active { border-color: #4a9eff; box-shadow: 0 0 8px rgba(74,158,255,0.4); }
-  .skill-slot.weapon { border-color: #e74c3c88; }
-  .skill-icon { font-size: 18px; }
-  .skill-key { position: absolute; bottom: 2px; right: 4px; font-size: 7px; color: #445; }
-  .skill-cd { position: absolute; top: 2px; left: 4px; font-size: 7px; color: #f39c12; }
-
-  #zone-banner { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; pointer-events: none; opacity: 0; transition: opacity 1s; }
-  #zone-banner.show { opacity: 1; }
-  .zone-name { color: #7ec8e3; font-size: 22px; letter-spacing: 5px; text-transform: uppercase; text-shadow: 0 0 20px rgba(126,200,227,0.5); }
-  .zone-sub { color: rgba(74,158,255,0.5); font-size: 9px; letter-spacing: 3px; margin-top: 6px; }
-
-  #notifications { position: absolute; top: 80px; right: 12px; display: flex; flex-direction: column; gap: 4px; max-width: 220px; }
-  .notif { background: rgba(5,10,25,0.85); border-left: 2px solid #4a9eff; border-radius: 4px; padding: 5px 10px; font-size: 9px; color: #7ec8e3; letter-spacing: 1px; opacity: 0; transition: opacity 0.3s; }
-  .notif.show { opacity: 1; }
-
-  #kill-feed { position: absolute; top: 80px; left: 12px; display: flex; flex-direction: column; gap: 3px; }
-  .kill-entry { font-size: 9px; color: #556; letter-spacing: 1px; animation: fadeKill 4s forwards; }
-  .kill-entry .attacker { color: #e74c3c; }
-  .kill-entry .victim { color: #7ec8e3; }
-  @keyframes fadeKill { 0%,70% { opacity:1; } 100% { opacity:0; } }
-
-  #controls-hint { position: absolute; bottom: 90px; left: 12px; color: #334; font-size: 8px; letter-spacing: 1px; line-height: 1.9; }
-
-  #quest-tracker { position: absolute; top: 120px; right: 12px; background: rgba(5,10,25,0.85); border: 1px solid #1e3a5f; border-radius: 6px; padding: 8px 12px; min-width: 160px; }
-  .quest-title { color: #f39c12; font-size: 9px; letter-spacing: 2px; margin-bottom: 6px; }
-  .quest-obj { color: #556; font-size: 8px; margin-bottom: 3px; display: flex; align-items: center; gap: 4px; }
-  .quest-obj.done { color: #1abc9c; }
-  .quest-check { width: 6px; height: 6px; border: 1px solid #334; border-radius: 1px; flex-shrink: 0; }
-  .quest-check.done { background: #1abc9c; border-color: #1abc9c; }
-
-  #splash { position: fixed; top:0;left:0;width:100%;height:100%; background: #050a14; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 999; cursor: pointer; }
-  #splash h1 { color: #7ec8e3; font-size: clamp(32px,6vw,72px); letter-spacing: 10px; text-transform: uppercase; text-shadow: 0 0 40px rgba(74,158,255,0.4); margin-bottom: 8px; }
-  #splash .tagline { color: rgba(74,158,255,0.6); font-size: 11px; letter-spacing: 4px; margin-bottom: 40px; }
-  #splash .start-btn { color: #4a9eff; border: 1px solid #4a9eff; padding: 12px 40px; font-size: 11px; letter-spacing: 3px; border-radius: 4px; font-family: 'Courier New', monospace; background: rgba(74,158,255,0.08); animation: pulse 2s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.5;} }
-  #splash .controls { color: #334; font-size: 9px; letter-spacing: 2px; margin-top: 24px; line-height: 2; text-align: center; }
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1437);--ink:light-dark(#10183f,#f3f5ff);--soft:light-dark(#4a5273,#bcc5ec);--line:light-dark(#ccd2ea,#34407a);--tint:light-dark(#ffefb8,#1b2759);--blue:#1c3cb8;--red:#e23a2c;--sun:#ffc928;--link:light-dark(#1c3cb8,#ffc928)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Paytone One",Figtree,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,46px);max-width:20ch}h3{font-size:22px}p{margin:0;max-width:64ch}
+a{color:var(--link)}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}.in{max-width:1180px;margin:auto}
+.lead{font-size:19px;color:var(--soft);margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border:0;border-radius:8px;background:var(--sun);color:#10183f;font:800 17px Figtree,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{background:#ffd95f}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.blue{background:var(--blue);color:#fff}.blue :focus-visible{outline-color:var(--sun)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<div id="splash" onclick="startGame()">
-  <h1>BASE HOME</h1>
-  <div class="tagline">BUILDERS OF BASE · AN ONLINE WORLD</div>
-  <div class="start-btn">[ ENTER THE WORLD ]</div>
-  <div class="controls">
-    WASD — MOVE &nbsp;·&nbsp; MOUSE — AIM &nbsp;·&nbsp; CLICK — SHOOT &nbsp;·&nbsp; SPACE — DODGE
-  </div>
+<style>
+.hero{background:#1c3cb8;color:#fff;overflow:hidden}
+nav{display:flex;gap:6px 24px;align-items:center;padding:16px max(5vw,18px);max-width:1310px;margin:auto}
+nav b{font:400 21px "Paytone One",sans-serif;margin-right:auto}
+nav a{color:#fff;text-decoration:none;font-weight:700;font-size:16px;min-height:44px;display:flex;align-items:center}nav a:hover{text-decoration:underline}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center;max-width:1310px;margin:auto;padding-left:max(5vw,18px)}
+.hg h1{font-size:clamp(36px,5vw,60px)}.hg p{font-size:19px;margin:18px 0 26px;color:#e6ebff;max-width:46ch}
+.hg small{display:block;margin-top:14px;font-size:15px;color:#d5ddff}
+.hg svg{display:block;width:100%}
+@media(max-width:820px){.hg{grid-template-columns:minmax(0,1fr);padding-top:14px;padding-right:0}.hg>div{padding-right:18px}}
+@media(max-width:560px){nav a:not(:last-child){display:none}}
+</style>
+<header class="hero">
+<nav><b>David Grateful</b><a href="#packages">Packages</a><a href="#payment">How it works</a><a href="#questions">Questions</a><a href="#brief">Start a project</a></nav>
+<div class="hg">
+<div>
+<h1>Your shop closes at 7. Your website keeps selling.</h1>
+<p>We build websites, online shops and apps for Nigerian businesses. Fixed prices in naira, agreed before any work begins.</p>
+<a class="btn" href="#packages">See packages and prices</a>
+<small>Websites start at ₦250,000.</small>
 </div>
-
-<canvas id="gameCanvas"></canvas>
-<div id="ui">
-  <div id="hud-top">
-    <div id="player-panel">
-      <div class="player-name">Builder_One</div>
-      <div class="heritage-tag">◆ BUILDER HERITAGE</div>
-      <div class="bar-row"><span class="bar-label">HP</span><div class="bar-bg"><div class="bar-fill hp-fill" id="hpBar" style="width:85%"></div></div><span class="bar-val" id="hpVal">85/100</span></div>
-      <div class="bar-row"><span class="bar-label">ST</span><div class="bar-bg"><div class="bar-fill stamina-fill" id="stBar" style="width:100%"></div></div><span class="bar-val" id="stVal">100</span></div>
-      <div class="bar-row"><span class="bar-label">XP</span><div class="bar-bg"><div class="bar-fill xp-fill" id="xpBar" style="width:30%"></div></div><span class="bar-val" id="xpVal">Lv.1</span></div>
-    </div>
-    <div id="minimap">
-      <canvas id="minimapCanvas" width="90" height="90"></canvas>
-      <div class="minimap-label">BASE HOME</div>
-    </div>
-    <div id="faction-panel">
-      <div class="faction-title">ACTIVE ZONE</div>
-      <div class="faction-name" id="zoneName">STARTER TOWN</div>
-      <div class="rep-row">Players online: <span class="rep-val">247</span></div>
-      <div class="rep-row">Faction: <span class="rep-val">Builders</span></div>
-    </div>
-  </div>
-
-  <div id="hud-bottom">
-    <div id="skill-bar">
-      <div class="skill-slot weapon active"><span class="skill-icon">🔫</span><span class="skill-key">1</span></div>
-      <div class="skill-slot"><span class="skill-icon">🗡️</span><span class="skill-key">2</span></div>
-      <div class="skill-slot"><span class="skill-icon">💊</span><span class="skill-key">3</span></div>
-      <div class="skill-slot"><span class="skill-icon">🛡️</span><span class="skill-key">4</span></div>
-      <div class="skill-slot"><span class="skill-icon">⚡</span><span class="skill-key">5</span></div>
-      <div class="skill-slot"><span class="skill-icon">🔧</span><span class="skill-key">E</span></div>
-      <div class="skill-slot"><span class="skill-icon">🏠</span><span class="skill-key">B</span></div>
-    </div>
-  </div>
-
-  <div id="zone-banner"><div class="zone-name" id="zBannerName"></div><div class="zone-sub" id="zBannerSub"></div></div>
-  <div id="notifications"></div>
-  <div id="kill-feed"></div>
-
-  <div id="controls-hint">
-    WASD / ARROWS — Move<br>
-    MOUSE — Aim<br>
-    CLICK — Shoot<br>
-    SPACE — Dodge Roll<br>
-    E — Interact<br>
-    B — Base
-  </div>
-
-  <div id="quest-tracker">
-    <div class="quest-title">◈ ACTIVE QUEST</div>
-    <div class="quest-obj" id="q1"><div class="quest-check"></div>Reach the Forest</div>
-    <div class="quest-obj" id="q2"><div class="quest-check"></div>Kill 3 Enemies</div>
-    <div class="quest-obj" id="q3"><div class="quest-check"></div>Find the Cave</div>
-  </div>
+<svg viewBox="0 0 640 560" role="img" aria-label="A shop with its shutter down at night while a phone in front shows a new paid order">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1c3cb8"/><stop offset="1" stop-color="#1c3cb8"/></linearGradient><clipPath id="sh"><rect x="66" y="222" width="300" height="258"/></clipPath></defs>
+<rect width="640" height="560" fill="url(#g)"/>
+<circle cx="545" cy="82" r="36" fill="#fff3c4"/><circle cx="530" cy="72" r="33" fill="#2440bb"/>
+<path d="M0 300h60v-70h80v40h90V180h110v60h90v-90h90v80h120v330H0z" fill="#2a47bf"/>
+<g fill="#5f77e0"><path d="M455 175h14v18h-14zM485 175h14v18h-14zM455 210h14v18h-14zM565 250h14v18h-14zM600 250h14v18h-14z"/></g>
+<path d="M0 480h640v80H0z" fill="#132a86"/>
+<path d="M30 480h390l50 34H10z" fill="#0e2070"/>
+<path d="M40 190h352v290H40z" fill="#f4f6ff"/><path d="M352 190h40v290h-40z" fill="#c9d1f3"/>
+<g clip-path="url(#sh)"><path d="M66 222h300v258H66z" fill="#e23a2c"/>
+<path d="M66 240h300M66 262h300M66 284h300M66 306h300M66 328h300M66 350h300M66 372h300M66 394h300M66 416h300M66 438h300M66 460h300" stroke="#b72a1f" stroke-width="5"/><path d="M66 222h300v16H66z" fill="#8f1f17"/></g>
+<path d="M26 96h380v104H26z" fill="#ffc928"/><path d="M26 188h380v12H26z" fill="#d79f0c"/><path d="M36 106h360v74H36z" fill="none" stroke="#10183f" stroke-width="3"/>
+<text x="216" y="157" text-anchor="middle" font-family="Paytone One,sans-serif" font-size="40" fill="#10183f">Your business</text>
+<path d="M150 300l38-34 38 34" fill="none" stroke="#10183f" stroke-width="3"/><rect x="118" y="300" width="140" height="56" rx="4" fill="#fff"/><text x="188" y="337" text-anchor="middle" font-family="Paytone One,sans-serif" font-size="26" fill="#e23a2c">Closed</text>
+<path d="M340 512h260l24 22H320z" fill="#0b1959"/>
+<rect x="366" y="176" width="214" height="346" rx="28" fill="#10183f"/><path d="M566 186q14 6 14 24v280q0 22-14 30z" fill="#33407f"/>
+<rect x="378" y="188" width="188" height="322" rx="18" fill="#fff"/>
+<text x="472" y="228" text-anchor="middle" font-family="Paytone One,sans-serif" font-size="30" fill="#10183f">11:42 pm</text>
+<rect x="388" y="246" width="168" height="104" rx="10" fill="#ffc928"/>
+<g font-family="Figtree,sans-serif" fill="#10183f"><text x="402" y="274" font-size="16" font-weight="800">New order</text><text x="402" y="308" font-size="28" font-weight="800">₦45,000</text><text x="402" y="334" font-size="15" font-weight="500">Paid by transfer</text></g>
+<rect x="388" y="362" width="168" height="62" rx="10" fill="#e4e9ff"/><g font-family="Figtree,sans-serif" fill="#10183f"><text x="402" y="388" font-size="15" font-weight="800">New enquiry</text><text x="402" y="411" font-size="14">“Do you deliver?”</text></g>
+<rect x="388" y="436" width="168" height="58" rx="10" fill="#e4e9ff"/><g font-family="Figtree,sans-serif" fill="#10183f"><text x="402" y="461" font-size="15" font-weight="800">Booking</text><text x="402" y="483" font-size="14">Saturday, 10 am</text></g>
+</svg>
 </div>
+</header>
+
+<style>
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:44px}
+.why div{border-top:3px solid var(--ink);padding-top:18px}.why p{margin-top:10px;color:var(--soft)}
+@media(max-width:760px){.why{grid-template-columns:minmax(0,1fr);gap:28px}}
+</style>
+<main>
+<section class="band"><div class="in">
+<h2>Customers check you out before they pay you</h2>
+<p class="lead">Someone hears your name, searches for it, and decides in a minute or two whether you are serious. A good website answers for you when you are not there.</p>
+<div class="why">
+<div><h3>It earns trust</h3><p>People are careful about sending money to a business they cannot verify. Your own web address, real photos, a location and clear terms remove that doubt.</p></div>
+<div><h3>It saves your time</h3><p>“How much?” “Where are you?” “Is it available?” Answer once on the site, and the people who message you are already close to buying.</p></div>
+<div><h3>It belongs to you</h3><p>Social pages can be restricted, hacked or buried by an algorithm. Your domain and website stay in your name, and every post can lead back to them.</p></div>
+</div></div></section>
+
+<style>
+.calc{background:var(--sun);color:#10183f}.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.calc label{display:block;font-weight:700;margin-top:20px}.calc input,.calc select{width:100%;margin-top:6px}
+input,select,textarea{font:500 17px Figtree,sans-serif;min-height:50px;padding:10px 14px;border:2px solid #10183f;border-radius:8px;background:#fff;color:#10183f;color-scheme:light}
+.ans{background:#10183f;color:#fff;padding:clamp(26px,4vw,44px);border-radius:8px}.ans output{display:block;font:400 clamp(44px,7vw,76px)/1.05 "Paytone One",sans-serif;color:var(--sun);margin:8px 0 14px}
+@media(max-width:760px){.cg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band calc"><div class="in cg">
+<div><h2>How soon would it pay for itself?</h2>
+<p style="margin-top:14px">Use your own numbers. The ones here are only an example.</p>
+<label for="c-pack">Package</label><select id="c-pack"></select>
+<label for="c-profit">Your profit on one sale (₦)</label><input id="c-profit" type="number" inputmode="numeric" min="1" step="500" value="15000">
+<label for="c-extra">Extra sales a month you think it could bring</label><input id="c-extra" type="number" inputmode="numeric" min="1" value="10">
+</div>
+<div class="ans" aria-live="polite"><span>It covers its cost in about</span><output id="c-out"></output><p id="c-note"></p></div>
+</div></section>
+
+<style>
+.tiers{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:18px;align-items:center;margin-top:44px}
+.tier{border:2px solid var(--line);border-radius:8px;padding:28px 26px}
+.tier.top{background:var(--blue);border-color:var(--blue);color:#fff;padding-block:44px}
+.tier .pr{font:400 clamp(32px,3.6vw,42px)/1.1 "Paytone One",sans-serif;margin:12px 0 6px}
+.tier ul{padding:0;margin:20px 0 24px;list-style:none}.tier li{padding:9px 0;border-top:1px solid var(--line)}.top li{border-color:#5b74dc}
+.tag{display:inline-block;background:var(--sun);color:#10183f;font-weight:800;font-size:15px;padding:4px 12px;border-radius:4px;margin-bottom:14px}
+.tier .btn{width:100%}.tier:not(.top) .btn{background:var(--ink);color:var(--bg)}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:64px}
+.big div{border-top:3px solid var(--red);padding-top:18px}.big strong{display:block;font:400 28px/1.2 "Paytone One",sans-serif;margin:8px 0}.big p{color:var(--soft)}
+@media(max-width:860px){.tiers,.big{grid-template-columns:minmax(0,1fr)}.top{order:-1}}
+</style>
+<section class="band" id="packages"><div class="in">
+<h2>Pick the size that fits you today</h2>
+<p class="lead">You can start small and move up later. What you have already paid for gets built on, not thrown away.</p>
+<div class="tiers" id="tiers"></div>
+<div class="big" id="big"></div>
+<p class="lead">Your domain name and hosting are billed at cost and registered in your name. Monthly care is optional.</p>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:44px 0 56px;padding:0;list-style:none}
+.steps li{border-top:3px solid var(--sun);padding-top:16px}.steps p{margin-top:8px;color:#dfe5ff}
+.pay{display:flex;border-radius:8px;overflow:hidden;color:#10183f;margin:12px 0 26px}.pay div{padding:18px;background:var(--sun)}.pay div+div{background:#fff}.pay div+div+div{background:#cdd7ff}
+.pay b{display:block;font:400 28px/1.1 "Paytone One",sans-serif}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}.pay div{padding:14px 10px;font-size:15px}}
+</style>
+<section class="band blue" id="payment"><div class="in">
+<h2>You see the work before you finish paying</h2>
+<ol class="steps">
+<li><h3>We talk</h3><p>A short call about your business, your customers and what the site must do.</p></li>
+<li><h3>We agree</h3><p>You get a written scope, price and delivery date. Nothing starts until you approve it.</p></li>
+<li><h3>We build</h3><p>You get a private link to watch progress and ask for changes along the way.</p></li>
+<li><h3>We launch</h3><p>You approve the finished site, clear the balance and we put it live and hand you the logins.</p></li>
+</ol>
+<h3>Websites and online shops</h3>
+<div class="pay"><div style="width:60%"><b>60%</b>to begin</div><div style="width:40%"><b>40%</b>at launch</div></div>
+<h3>Apps and business systems</h3>
+<div class="pay"><div style="width:40%"><b>40%</b>to begin</div><div style="width:30%"><b>30%</b>working version</div><div style="width:30%"><b>30%</b>at launch</div></div>
+</div></section>
+
+<style>
+.dd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);margin-top:40px}
+.dd ul{list-style:none;margin:16px 0 0;padding:0}.dd li{padding:14px 0;border-top:1px solid var(--line)}
+.dd h3{display:inline-block;padding:8px 18px;border-radius:4px;color:#fff;background:var(--blue)}.dd div+div h3{background:#c92f22}
+@media(max-width:700px){.dd{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="in">
+<h2>Before you pay any developer, us included</h2>
+<div class="dd">
+<div><h3>Do</h3><ul>
+<li>Get the scope, price and delivery date in writing.</li>
+<li>Register the domain with your own name and email.</li>
+<li>Ask what you will pay every year after launch.</li>
+<li>Open the site on an ordinary phone with mobile data.</li>
+<li>Choose one person on your side to approve the work.</li></ul></div>
+<div><h3>Don't</h3><ul>
+<li>Pay 100% before you have seen anything.</li>
+<li>Accept a site when you cannot get the logins.</li>
+<li>Choose on price alone. Rebuilding a bad site means paying twice.</li>
+<li>Believe anyone who guarantees first place on Google.</li>
+<li>Wait until everything is perfect. Launch, then improve.</li></ul></div>
+</div></div></section>
+
+<style>
+.qs{background:var(--tint)}.qg{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px)}
+details{border-top:2px solid var(--ink)}details:last-child{border-bottom:2px solid var(--ink)}
+summary{padding:18px 0;font-weight:800;font-size:19px;cursor:pointer}details p{padding:0 0 22px}
+@media(max-width:760px){.qg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band qs" id="questions"><div class="in qg">
+<h2>Fair questions, straight answers</h2>
+<div>
+<details open><summary>I already sell on Instagram and WhatsApp. Why a website?</summary><p>Keep both. They bring people in. The website is where new customers confirm you are real, see everything you offer and find your prices without waiting for a reply. Every package has a WhatsApp button, so the chat still comes to you.</p></details>
+<details><summary>Someone offered to do it for far less. Why pay this?</summary><p>Compare what is included: who owns the domain, whether it works well on a phone, how many changes you get and who answers when something breaks. If the cheaper offer covers all of that in writing, it may be a good deal. If your budget is tight, our Starter package is the honest answer.</p></details>
+<details><summary>Can you give me a discount?</summary><p>We would rather adjust the work than the quality. Tell us your budget and we will say what can be built for it now and what can wait for a second phase.</p></details>
+<details><summary>Why do I pay part of it first?</summary><p>The deposit reserves your slot and covers the design and build time. You get a written agreement before paying, and the balance is not due until you have approved the finished work.</p></details>
+<details><summary>What will I pay after launch?</summary><p>Your domain and hosting renew every year at the provider's price, which we show you before you start. Our care plan at ₦35,000 a month covers updates, backups and small changes. You can skip it and manage the site yourself.</p></details>
+<details><summary>Will the website bring me customers by itself?</summary><p>Not by itself. It turns interest into enquiries and sales, but people still need to find it through your posts, adverts, search or your signboard. We help you connect those to the site.</p></details>
+</div></div></section>
+
+<style>
+.brief{background:var(--red);color:#fff}.brief .cg{align-items:start}.brief label{display:block;font-weight:700;margin-top:18px}.brief input,.brief select,.brief textarea{width:100%;margin-top:6px}
+.msg{background:#fff;color:#10183f;border-radius:8px;padding:26px}.msg pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 17px/1.5 Figtree,sans-serif;margin:14px 0 22px}
+.msg .btn{width:100%;margin-top:10px}.msg button{background:#10183f;color:#fff}.msg button:hover{background:#2a3672}
+.brief :focus-visible{outline-color:var(--sun)}.brief>.in>p{font-size:19px;margin:14px 0 14px}
+footer{background:#10183f;color:#dfe5ff;padding:32px max(5vw,18px)}footer b{font:400 21px "Paytone One",sans-serif;color:#fff}
+</style>
+<section class="band brief" id="brief"><div class="in">
+<h2>Tell us what you want to build</h2>
+<p>Fill in what you know. We reply with questions, not pressure.</p>
+<div class="cg">
+<form id="f">
+<label for="b-name">Your name</label><input id="b-name" autocomplete="name">
+<label for="b-biz">Business name and what you sell</label><input id="b-biz">
+<label for="b-pack">What you need</label><select id="b-pack"></select>
+<label for="b-when">When you want it live</label><select id="b-when"><option>As soon as possible</option><option>Within a month</option><option>In two to three months</option><option>I am still deciding</option></select>
+<label for="b-more">Anything else we should know</label><textarea id="b-more" rows="3"></textarea>
+</form>
+<div class="msg"><h3>Your message</h3><pre id="b-out"></pre>
+<a class="btn" id="b-wa" target="_blank" rel="noopener" href="https://wa.me/">Send on WhatsApp</a>
+<button class="btn" id="b-copy" type="button">Copy message</button></div>
+</div></div></section>
+</main>
+<footer><div class="in"><b>David Grateful</b><p style="margin-top:6px">Websites, online shops and apps for Nigerian businesses. Prices are starting points. Your written quote confirms the final figure.</p></div></footer>
 
 <script>
-const canvas = document.getElementById('gameCanvas');
-const ctx = canvas.getContext('2d');
-const mmCanvas = document.getElementById('minimapCanvas');
-const mmCtx = mmCanvas.getContext('2d');
-
-let W, H;
-function resize() {
-  W = canvas.width = window.innerWidth;
-  H = canvas.height = window.innerHeight;
-}
-resize();
-window.addEventListener('resize', resize);
-
-const TILE = 32;
-const WORLD_W = 80;
-const WORLD_H = 80;
-const BIOME = { TOWN:0, GRASS:1, FOREST:2, CAVE:3, RUINS:4, DANGER:5 };
-
-const world = [];
-const decorations = [];
-const npcs = [];
-const enemies = [];
-const particles = [];
-const bullets = [];
-const damageNumbers = [];
-
-function initWorld() {
-  for (let y = 0; y < WORLD_H; y++) {
-    world[y] = [];
-    for (let x = 0; x < WORLD_W; x++) {
-      const cx = x - WORLD_W/2, cy = y - WORLD_H/2;
-      const d = Math.sqrt(cx*cx + cy*cy);
-      let b;
-      if (d < 8) b = BIOME.TOWN;
-      else if (x > 55 && y > 10 && y < 40) b = BIOME.CAVE;
-      else if (x < 15 || y < 15) b = BIOME.DANGER;
-      else if (x > 45 || y > 50) b = BIOME.RUINS;
-      else if (d < 20) b = BIOME.GRASS;
-      else b = BIOME.FOREST;
-      world[y][x] = { biome: b, solid: false };
-    }
-  }
-  for (let i = 32; i < 48; i++) {
-    world[32][i].solid = true; world[47][i].solid = true;
-    world[i][32].solid = true; world[i][47].solid = true;
-  }
-  world[32][40].solid = false; world[47][40].solid = false;
-
-  for (let i = 0; i < 140; i++) {
-    const tx = 20 + Math.floor(Math.random()*30);
-    const ty = 20 + Math.floor(Math.random()*30);
-    if (world[ty] && world[ty][tx] && world[ty][tx].biome === BIOME.FOREST)
-      decorations.push({ x: tx*TILE, y: ty*TILE, type: 'tree', scale: 0.8+Math.random()*0.4 });
-  }
-  for (let i = 0; i < 50; i++) {
-    const tx = Math.floor(Math.random()*WORLD_W);
-    const ty = Math.floor(Math.random()*WORLD_H);
-    if (world[ty] && world[ty][tx] && world[ty][tx].biome !== BIOME.TOWN)
-      decorations.push({ x: tx*TILE+8, y: ty*TILE+8, type: 'rock' });
-  }
-
-  [
-    { wx:38,wy:38,name:'Smith',color:'#f39c12',role:'Blacksmith' },
-    { wx:42,wy:36,name:'Aria',color:'#9b59b6',role:'Trader' },
-    { wx:36,wy:42,name:'Guard',color:'#2980b9',role:'Town Guard' },
-    { wx:44,wy:43,name:'Elder',color:'#27ae60',role:'Quest Giver' },
-  ].forEach(n => npcs.push({ x:n.wx*TILE, y:n.wy*TILE, name:n.name, color:n.color, role:n.role, timer:Math.random()*100, dir:0 }));
-
-  for (let i = 0; i < 18; i++) {
-    enemies.push({
-      x: (15+Math.floor(Math.random()*25))*TILE,
-      y: (18+Math.floor(Math.random()*28))*TILE,
-      hp:30, maxHp:30, type:i%3, alive:true,
-      timer:Math.random()*100, dir:Math.random()*Math.PI*2,
-      aggro:false, aggroRange:130
-    });
-  }
-}
-
-const player = {
-  x:40*TILE, y:40*TILE, vx:0, vy:0,
-  hp:85, maxHp:100, stamina:100, maxStamina:100,
-  xp:30, level:1, facing:0,
-  shooting:false, dodging:false, dodgeTimer:0,
-  invincible:0, kills:0,
-  questFlags:[false,false,false],
-  reachedForest:false, reachedCave:false,
-  shootCooldown:0
+{
+// EDIT HERE: your WhatsApp number in international form, digits only, e.g. 234 then the number without the first 0.
+const PHONE = '';
+const packs = [
+ {n:'Starter',p:250000,t:'Ready in about 1 week',d:['Up to 3 pages','Works well on phones','WhatsApp button and map','1 round of changes','2 weeks of support']},
+ {n:'Standard',p:450000,t:'Ready in 2 to 3 weeks',top:1,d:['Up to 5 pages, designed for your brand','Works well on phones','WhatsApp button and contact form','Set up so Google can find it','3 rounds of changes','1 month of support']},
+ {n:'Premium',p:850000,t:'Ready in 4 to 5 weeks',d:['Up to 12 pages','Full search engine setup','Blog or news you can edit yourself','Booking or quote requests','Visitor reports','3 months of support']},
+ {n:'Online shop',p:1200000,big:1,t:'Product pages, cart, card and transfer payments, delivery fees and an order dashboard.'},
+ {n:'Business system',p:2500000,big:1,t:'Staff logins, stock, invoices, bookings or records, built around how you already work.'},
+ {n:'Mobile app',p:3500000,big:1,t:'Android and iPhone, with accounts, payments, notifications and an admin area.'}];
+const $ = i => document.getElementById(i), N = x => '₦' + x.toLocaleString('en-NG');
+$('tiers').innerHTML = packs.filter(k=>!k.big).map(k=>`<article class="tier${k.top?' top':''}">${k.top?'<span class="tag">Our recommendation</span>':''}<h3>${k.n}</h3><div class="pr">${N(k.p)}</div><span>${k.t}</span><ul>${k.d.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#brief" data-k="${k.n}">Choose ${k.n}</a></article>`).join('');
+$('big').innerHTML = packs.filter(k=>k.big).map(k=>`<div><h3>${k.n}</h3><strong>From ${N(k.p)}</strong><p>${k.t}</p></div>`).join('');
+const opts = packs.map(k=>`<option value="${k.n}">${k.n}, ${k.big?'from ':''}${N(k.p)}</option>`).join('');
+$('c-pack').innerHTML = opts; $('b-pack').innerHTML = opts + '<option value="Not sure">Not sure yet, advise me</option>';
+$('c-pack').value = $('b-pack').value = 'Standard';
+const calc = () => {
+ const k = packs.find(x=>x.n===$('c-pack').value), a = +$('c-profit').value, b = +$('c-extra').value;
+ if(!(a>0&&b>0)){ $('c-out').textContent='…'; $('c-note').textContent='Enter a profit and a number of sales above zero.'; return }
+ const m = Math.ceil(k.p/(a*b)), s = Math.ceil(k.p/a);
+ $('c-out').textContent = m + (m===1?' month':' months');
+ $('c-note').textContent = `That is ${s.toLocaleString('en-NG')} extra ${s===1?'sale':'sales'} in total to cover ${N(k.p)}. This is an estimate from your figures, not a promise.`;
 };
-const cam = { x:0, y:0 };
-const keys = {};
-let mouseX = 0, mouseY = 0;
-let frameCount = 0;
-let lastZone = '';
-let ambientTime = 0;
-let gameRunning = false;
-
-function getBiomeAt(wx,wy) {
-  const tx=Math.floor(wx/TILE), ty=Math.floor(wy/TILE);
-  if (ty<0||ty>=WORLD_H||tx<0||tx>=WORLD_W) return BIOME.DANGER;
-  return world[ty][tx].biome;
+const brief = () => {
+ const v = i => $(i).value.trim();
+ const t = ['Hello, I want to start a project.', v('b-name')&&'Name: '+v('b-name'), v('b-biz')&&'Business: '+v('b-biz'), 'I need: '+$('b-pack').selectedOptions[0].text, 'Timeline: '+v('b-when'), v('b-more')&&'Notes: '+v('b-more')].filter(Boolean).join('\n');
+ $('b-out').textContent = t; $('b-wa').href = 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t); return t;
+};
+for(const i of ['c-pack','c-profit','c-extra']) $(i).addEventListener('input',calc);
+$('f').addEventListener('input',brief); $('f').addEventListener('submit',e=>e.preventDefault());
+$('tiers').addEventListener('click',e=>{const a=e.target.closest('[data-k]'); if(a){$('b-pack').value=a.dataset.k; $('b-pack').dispatchEvent(new Event('input',{bubbles:true}))}});
+$('b-copy').addEventListener('click',async()=>{let m='Copied'; try{await navigator.clipboard.writeText(brief())}catch{m='Select the text above to copy it'} $('b-copy').textContent=m; setTimeout(()=>$('b-copy').textContent='Copy message',2500)});
+calc(); brief();
 }
-function isSolid(wx,wy) {
-  const tx=Math.floor(wx/TILE), ty=Math.floor(wy/TILE);
-  if (ty<0||ty>=WORLD_H||tx<0||tx>=WORLD_W) return true;
-  return world[ty][tx].solid;
-}
-function getBiomeColors(biome, shade) {
-  const p = {
-    [BIOME.TOWN]:  ['#1a2535','#1e2d42','#243348','#1a2535'],
-    [BIOME.GRASS]: ['#1a2e18','#1e3a1b','#22421e','#182a16'],
-    [BIOME.FOREST]:['#0f1e10','#122313','#152814','#0e1c0f'],
-    [BIOME.CAVE]:  ['#0f0f14','#111116','#131318','#0d0d12'],
-    [BIOME.RUINS]: ['#1e1a14','#231e17','#28231a','#1a1710'],
-    [BIOME.DANGER]:['#1a0f0f','#1e1212','#221515','#160e0e'],
-  };
-  return p[biome][shade%4];
-}
-
-function drawWorld() {
-  const startX = Math.floor(cam.x/TILE), startY = Math.floor(cam.y/TILE);
-  const tilesW = Math.ceil(W/TILE)+2, tilesH = Math.ceil(H/TILE)+2;
-  for (let ty=startY; ty<startY+tilesH; ty++) {
-    for (let tx=startX; tx<startX+tilesW; tx++) {
-      if (ty<0||ty>=WORLD_H||tx<0||tx>=WORLD_W) continue;
-      const cell = world[ty][tx];
-      const sx = tx*TILE-cam.x, sy = ty*TILE-cam.y;
-      ctx.fillStyle = getBiomeColors(cell.biome,(tx+ty)%2);
-      ctx.fillRect(sx,sy,TILE,TILE);
-      if (cell.biome===BIOME.TOWN) {
-        ctx.strokeStyle='rgba(0,0,0,0.2)'; ctx.lineWidth=0.5;
-        ctx.strokeRect(sx+1,sy+1,TILE-2,TILE-2);
-        if ((tx%3===0&&ty%2===0)||(tx%3===1&&ty%2===1)) {
-          ctx.fillStyle='rgba(255,255,255,0.03)'; ctx.fillRect(sx+3,sy+3,TILE-6,TILE-6);
-        }
-      }
-      if (cell.biome===BIOME.GRASS && (tx*7+ty*13)%11<3) {
-        ctx.fillStyle='rgba(34,80,30,0.4)';
-        ctx.fillRect(sx+4,sy+2,2,6); ctx.fillRect(sx+8,sy+4,2,5); ctx.fillRect(sx+14,sy+3,2,5);
-      }
-      if (cell.biome===BIOME.FOREST && (tx*11+ty*7)%9<2) {
-        ctx.fillStyle='rgba(20,50,20,0.5)';
-        ctx.beginPath(); ctx.arc(sx+16,sy+16,10,0,Math.PI*2); ctx.fill();
-      }
-      if (cell.biome===BIOME.RUINS && (tx+ty)%4===0) {
-        ctx.fillStyle='rgba(80,60,40,0.3)'; ctx.fillRect(sx,sy,TILE/2,TILE/2);
-      }
-      if (cell.solid) {
-        ctx.fillStyle='#0a1520'; ctx.fillRect(sx,sy,TILE,TILE);
-        ctx.fillStyle='#1a2535'; ctx.fillRect(sx+2,sy+2,TILE-4,4);
-      }
-    }
-  }
-}
-
-function drawDecorations() {
-  decorations.forEach(d => {
-    const sx=d.x-cam.x, sy=d.y-cam.y;
-    if (sx<-60||sx>W+60||sy<-60||sy>H+60) return;
-    if (d.type==='tree') {
-      const s=d.scale||1;
-      ctx.fillStyle='#2d1a0e'; ctx.fillRect(sx+12*s,sy+18*s,8*s,14*s);
-      ctx.fillStyle='#0d2e0e'; ctx.beginPath(); ctx.arc(sx+16*s,sy+16*s,14*s,0,Math.PI*2); ctx.fill();
-      ctx.fillStyle='#0f380f'; ctx.beginPath(); ctx.arc(sx+16*s,sy+10*s,11*s,0,Math.PI*2); ctx.fill();
-      ctx.fillStyle='#124014'; ctx.beginPath(); ctx.arc(sx+16*s,sy+5*s,8*s,0,Math.PI*2); ctx.fill();
-      ctx.fillStyle='rgba(100,200,100,0.05)'; ctx.beginPath(); ctx.arc(sx+12*s,sy+8*s,5*s,0,Math.PI*2); ctx.fill();
-    }
-    if (d.type==='rock') {
-      ctx.fillStyle='#2a2a2a'; ctx.beginPath(); ctx.ellipse(sx,sy,10,7,0.3,0,Math.PI*2); ctx.fill();
-      ctx.fillStyle='#3a3a3a'; ctx.beginPath(); ctx.ellipse(sx-2,sy-2,5,3,0.2,0,Math.PI*2); ctx.fill();
-    }
-  });
-}
-
-function drawNPCs() {
-  npcs.forEach(npc => {
-    const sx=npc.x-cam.x, sy=npc.y-cam.y;
-    if (sx<-50||sx>W+50||sy<-50||sy>H+50) return;
-    npc.timer++;
-    npc.x+=Math.sin(npc.timer*0.05)*0.25; npc.y+=Math.cos(npc.timer*0.07)*0.25;
-    ctx.fillStyle='rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(sx+6,sy+22,7,3,0,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle=npc.color; ctx.fillRect(sx,sy,12,16);
-    ctx.fillStyle='#f5cba7'; ctx.fillRect(sx+2,sy-8,8,8);
-    ctx.fillStyle='rgba(0,0,0,0.5)'; ctx.fillRect(sx-10,sy-22,32,11);
-    ctx.fillStyle=npc.color; ctx.font='7px monospace'; ctx.fillText(npc.name,sx-6,sy-13);
-    if (npc.timer%300<60) {
-      ctx.fillStyle='rgba(255,255,255,0.07)'; ctx.fillRect(sx+14,sy-18,30,12);
-      ctx.fillStyle='#7ec8e3'; ctx.font='6px monospace';
-      ctx.fillText(['Hello!','Trade?','Careful!','Quest?'][npcs.indexOf(npc)%4],sx+16,sy-9);
-    }
-  });
-}
-
-function drawEnemies() {
-  enemies.forEach(e => {
-    if (!e.alive) return;
-    const sx=e.x-cam.x, sy=e.y-cam.y;
-    if (sx<-60||sx>W+60||sy<-60||sy>H+60) return;
-    const dx=player.x-e.x, dy=player.y-e.y;
-    const dist=Math.sqrt(dx*dx+dy*dy);
-    if (dist<e.aggroRange) { e.aggro=true; e.dir=Math.atan2(dy,dx); }
-    else { if (Math.random()<0.005) e.dir+=(Math.random()-0.5)*1; e.aggro=false; }
-    const spd=e.aggro?0.8:0.2;
-    const nx=e.x+Math.cos(e.dir)*spd, ny=e.y+Math.sin(e.dir)*spd;
-    if (!isSolid(nx,ny)) { e.x=nx; e.y=ny; }
-    const colors=['#c0392b','#8e44ad','#16a085'];
-    const c=colors[e.type];
-    ctx.fillStyle='rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(sx+7,sy+22,8,3,0,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle=c; ctx.fillRect(sx,sy,14,18);
-    ctx.fillStyle='#1a0a0a'; ctx.fillRect(sx+2,sy-9,10,9);
-    ctx.fillStyle=c; ctx.fillRect(sx+3,sy-7,3,2); ctx.fillRect(sx+8,sy-7,3,2);
-    ctx.fillStyle='rgba(0,0,0,0.6)'; ctx.fillRect(sx-2,sy-16,18,4);
-    ctx.fillStyle=e.hp/e.maxHp>0.5?'#27ae60':'#e74c3c'; ctx.fillRect(sx-2,sy-16,18*(e.hp/e.maxHp),4);
-    if (e.aggro) { ctx.fillStyle='#e74c3c'; ctx.font='8px monospace'; ctx.fillText('!',sx+5,sy-18); }
-  });
-}
-
-function drawPlayer() {
-  const sx=W/2, sy=H/2;
-  const angle=Math.atan2(mouseY-sy, mouseX-sx);
-  player.facing=angle;
-  ctx.fillStyle='rgba(0,0,0,0.4)'; ctx.beginPath(); ctx.ellipse(sx+7,sy+24,9,4,0,0,Math.PI*2); ctx.fill();
-  if (player.dodging) {
-    ctx.fillStyle='rgba(74,158,255,0.25)'; ctx.beginPath(); ctx.arc(sx+7,sy+10,16,0,Math.PI*2); ctx.fill();
-  }
-  ctx.fillStyle=player.invincible>0?'#7ec8e3':'#4a9eff'; ctx.fillRect(sx,sy,14,18);
-  ctx.fillStyle='#f5cba7'; ctx.fillRect(sx+2,sy-9,10,9);
-  ctx.save(); ctx.translate(sx+7,sy+8); ctx.rotate(angle);
-  ctx.fillStyle='#aaa'; ctx.fillRect(6,-2,14,4);
-  ctx.fillStyle='#888'; ctx.fillRect(3,-3,8,6);
-  ctx.restore();
-  if (player.shootCooldown>6) {
-    ctx.fillStyle='rgba(255,200,50,0.55)';
-    ctx.beginPath(); ctx.arc(sx+7+Math.cos(angle)*20,sy+8+Math.sin(angle)*20,5,0,Math.PI*2); ctx.fill();
-  }
-}
-
-function drawBullets() {
-  bullets.forEach(b => {
-    const sx=b.x-cam.x, sy=b.y-cam.y;
-    ctx.save(); ctx.translate(sx,sy); ctx.rotate(b.angle);
-    if (b.fromPlayer) {
-      ctx.fillStyle='#ffe066'; ctx.fillRect(-6,-2,12,4);
-      ctx.fillStyle='rgba(255,200,50,0.3)'; ctx.fillRect(-10,-3,8,6);
-    } else { ctx.fillStyle='#e74c3c'; ctx.fillRect(-4,-2,8,4); }
-    ctx.restore();
-  });
-}
-
-function drawParticles() {
-  for (let i=particles.length-1; i>=0; i--) {
-    const p=particles[i];
-    p.x+=p.vx; p.y+=p.vy; p.life--; p.vy+=0.05;
-    if (p.life<=0) { particles.splice(i,1); continue; }
-    const sx=p.x-cam.x, sy=p.y-cam.y;
-    ctx.globalAlpha=p.life/p.maxLife;
-    ctx.fillStyle=p.color; ctx.fillRect(sx-p.size/2,sy-p.size/2,p.size,p.size);
-  }
-  ctx.globalAlpha=1;
-}
-
-function drawDamageNumbers() {
-  for (let i=damageNumbers.length-1; i>=0; i--) {
-    const d=damageNumbers[i];
-    d.y-=0.8; d.life--;
-    if (d.life<=0) { damageNumbers.splice(i,1); continue; }
-    const sx=d.x-cam.x, sy=d.y-cam.y;
-    ctx.globalAlpha=d.life/30;
-    ctx.fillStyle=d.crit?'#f39c12':'#e74c3c';
-    ctx.font=(d.crit?'bold ':'')+''+(d.crit?12:10)+'px monospace';
-    ctx.fillText('-'+d.val,sx,sy);
-  }
-  ctx.globalAlpha=1;
-}
-
-function drawAtmosphere() {
-  ambientTime+=0.005;
-  const vg=ctx.createRadialGradient(W/2,H/2,H*0.3,W/2,H/2,H*0.85);
-  vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,0.55)');
-  ctx.fillStyle=vg; ctx.fillRect(0,0,W,H);
-  for (let i=0;i<4;i++) {
-    const wx=(Math.sin(ambientTime*0.7+i*1.5)*0.5+0.5)*W;
-    const wy=(Math.cos(ambientTime*0.5+i*0.8)*0.5+0.5)*H;
-    const fg=ctx.createRadialGradient(wx,wy,0,wx,wy,90);
-    fg.addColorStop(0,'rgba(74,158,255,0.025)'); fg.addColorStop(1,'rgba(0,0,0,0)');
-    ctx.fillStyle=fg; ctx.fillRect(0,0,W,H);
-  }
-}
-
-function spawnParticles(x,y,color,count) {
-  for (let i=0;i<count;i++) {
-    const a=Math.random()*Math.PI*2, spd=1+Math.random()*3;
-    particles.push({ x,y, vx:Math.cos(a)*spd, vy:Math.sin(a)*spd-1, color, size:2+Math.random()*3, life:20+Math.random()*20, maxLife:40 });
-  }
-}
-
-function shootBullet() {
-  if (player.shootCooldown>0) return;
-  const a=player.facing;
-  bullets.push({ x:player.x+7, y:player.y+8, vx:Math.cos(a)*10, vy:Math.sin(a)*10, angle:a, fromPlayer:true, life:45 });
-  player.shootCooldown=8;
-  spawnParticles(player.x+7+Math.cos(a)*20, player.y+8+Math.sin(a)*20, '#ffe066', 3);
-}
-
-function update() {
-  frameCount++;
-  if (player.shootCooldown>0) player.shootCooldown--;
-  let dx=0,dy=0;
-  if (keys['w']||keys['arrowup']) dy-=1;
-  if (keys['s']||keys['arrowdown']) dy+=1;
-  if (keys['a']||keys['arrowleft']) dx-=1;
-  if (keys['d']||keys['arrowright']) dx+=1;
-  if (dx&&dy) { dx*=0.707; dy*=0.707; }
-  const spd=player.dodging?6:2.2;
-  player.vx=dx*spd; player.vy=dy*spd;
-  const nx=player.x+player.vx, ny=player.y+player.vy;
-  if (!isSolid(nx+2,player.y)&&!isSolid(nx+12,player.y)&&!isSolid(nx+2,player.y+16)&&!isSolid(nx+12,player.y+16)) player.x=nx;
-  if (!isSolid(player.x+2,ny)&&!isSolid(player.x+12,ny)&&!isSolid(player.x+2,ny+16)&&!isSolid(player.x+12,ny+16)) player.y=ny;
-  if (player.dodging) player.stamina=Math.max(0,player.stamina-2);
-  else player.stamina=Math.min(player.maxStamina,player.stamina+0.3);
-  if (player.dodgeTimer>0) { player.dodgeTimer--; if(!player.dodgeTimer) player.dodging=false; }
-  if (player.invincible>0) player.invincible--;
-  cam.x+=(player.x-W/2-cam.x)*0.1;
-  cam.y+=(player.y-H/2-cam.y)*0.1;
-  cam.x=Math.max(0,Math.min(WORLD_W*TILE-W,cam.x));
-  cam.y=Math.max(0,Math.min(WORLD_H*TILE-H,cam.y));
-
-  for (let i=bullets.length-1;i>=0;i--) {
-    const b=bullets[i]; b.x+=b.vx; b.y+=b.vy; b.life--;
-    if (b.life<=0||isSolid(b.x,b.y)) { spawnParticles(b.x,b.y,b.fromPlayer?'#ffe066':'#e74c3c',4); bullets.splice(i,1); continue; }
-    if (b.fromPlayer) {
-      enemies.forEach(e => {
-        if (!e.alive) return;
-        const ddx=b.x-e.x-7, ddy=b.y-e.y-9;
-        if (Math.sqrt(ddx*ddx+ddy*ddy)<14) {
-          const dmg=8+Math.floor(Math.random()*7); e.hp-=dmg;
-          spawnParticles(e.x,e.y,'#e74c3c',6);
-          damageNumbers.push({x:e.x+7,y:e.y,val:dmg,life:30,crit:dmg>12});
-          bullets.splice(i,1);
-          if (e.hp<=0) {
-            e.alive=false; spawnParticles(e.x,e.y,'#e74c3c',15);
-            player.xp+=12; player.kills++; addNotif('Enemy eliminated! +12 XP'); checkQuests();
-          }
-        }
-      });
-    } else {
-      const ddx=b.x-player.x-7, ddy=b.y-player.y-9;
-      if (Math.sqrt(ddx*ddx+ddy*ddy)<14&&player.invincible===0) {
-        player.hp=Math.max(0,player.hp-8); player.invincible=30;
-        spawnParticles(player.x,player.y,'#4a9eff',8);
-        damageNumbers.push({x:player.x,y:player.y-10,val:8,life:30,crit:false});
-        bullets.splice(i,1);
-      }
-    }
-  }
-
-  enemies.forEach(e => {
-    if (!e.alive||!e.aggro) return;
-    e.timer++;
-    if (e.timer%120===0) {
-      const a=Math.atan2(player.y-e.y,player.x-e.x)+(Math.random()-0.5)*0.4;
-      bullets.push({x:e.x+7,y:e.y+9,vx:Math.cos(a)*5,vy:Math.sin(a)*5,angle:a,fromPlayer:false,life:80});
-    }
-  });
-
-  const biome=getBiomeAt(player.x,player.y);
-  const zoneMap={[BIOME.TOWN]:'STARTER TOWN',[BIOME.GRASS]:'GRASSLANDS',[BIOME.FOREST]:'THE DEEP FOREST',[BIOME.CAVE]:'CAVE DUNGEON',[BIOME.RUINS]:'ANCIENT RUINS',[BIOME.DANGER]:'DANGER ZONE'};
-  const zoneName=zoneMap[biome]||'UNKNOWN';
-  if (zoneName!==lastZone) {
-    lastZone=zoneName;
-    document.getElementById('zoneName').textContent=zoneName;
-    showZoneBanner(zoneName,getZoneSub(biome));
-  }
-  if (biome===BIOME.FOREST&&!player.reachedForest) { player.reachedForest=true; checkQuests(); }
-  if (biome===BIOME.CAVE&&!player.reachedCave) { player.reachedCave=true; checkQuests(); }
-
-  document.getElementById('hpBar').style.width=(player.hp/player.maxHp*100)+'%';
-  document.getElementById('hpVal').textContent=player.hp+'/'+player.maxHp;
-  document.getElementById('stBar').style.width=(player.stamina/player.maxStamina*100)+'%';
-  document.getElementById('stVal').textContent=Math.floor(player.stamina);
-  document.getElementById('xpBar').style.width=(player.xp%100)+'%';
-  document.getElementById('xpVal').textContent='Lv.'+player.level;
-  if (player.xp>=100*player.level) { player.level++; addNotif('LEVEL UP! You are now Level '+player.level); }
-  if (player.shooting) shootBullet();
-  drawMinimap();
-}
-
-function getZoneSub(b) {
-  return {[BIOME.TOWN]:'Safe Zone · Social Hub',[BIOME.GRASS]:'Mild Danger · Resources',[BIOME.FOREST]:'Hostile · Dense Cover',[BIOME.CAVE]:'High Danger · Dungeon',[BIOME.RUINS]:'Extreme Danger · Loot',[BIOME.DANGER]:'PvP Zone · Extraction'}[b]||'';
-}
-
-let bannerTO;
-function showZoneBanner(name,sub) {
-  const b=document.getElementById('zone-banner');
-  document.getElementById('zBannerName').textContent=name;
-  document.getElementById('zBannerSub').textContent=sub;
-  b.classList.add('show');
-  clearTimeout(bannerTO);
-  bannerTO=setTimeout(()=>b.classList.remove('show'),2500);
-}
-
-function addNotif(msg) {
-  const el=document.createElement('div');
-  el.className='notif'; el.textContent=msg;
-  document.getElementById('notifications').prepend(el);
-  setTimeout(()=>el.classList.add('show'),10);
-  setTimeout(()=>{ el.style.opacity='0'; setTimeout(()=>el.remove(),500); },3000);
-}
-
-function checkQuests() {
-  if (player.reachedForest&&!player.questFlags[0]) {
-    player.questFlags[0]=true;
-    const q=document.getElementById('q1'); q.classList.add('done'); q.querySelector('.quest-check').classList.add('done');
-    addNotif('Quest: Reached the Forest ✓');
-  }
-  if (player.kills>=3&&!player.questFlags[1]) {
-    player.questFlags[1]=true;
-    const q=document.getElementById('q2'); q.classList.add('done'); q.querySelector('.quest-check').classList.add('done');
-    addNotif('Quest: 3 Enemies Eliminated ✓');
-  }
-  if (player.reachedCave&&!player.questFlags[2]) {
-    player.questFlags[2]=true;
-    const q=document.getElementById('q3'); q.classList.add('done'); q.querySelector('.quest-check').classList.add('done');
-    addNotif('Quest: Cave Discovered ✓');
-  }
-}
-
-function drawMinimap() {
-  const mw=90,mh=90;
-  mmCtx.fillStyle='#050a19'; mmCtx.fillRect(0,0,mw,mh);
-  const sx=mw/WORLD_W, sy=mh/WORLD_H;
-  const bc={[BIOME.TOWN]:'#2a3d5c',[BIOME.GRASS]:'#1a3a18',[BIOME.FOREST]:'#0f2010',[BIOME.CAVE]:'#1a1a1a',[BIOME.RUINS]:'#2a2010',[BIOME.DANGER]:'#2a0f0f'};
-  for (let y=0;y<WORLD_H;y+=2) for (let x=0;x<WORLD_W;x+=2) {
-    mmCtx.fillStyle=bc[world[y][x].biome]||'#111';
-    mmCtx.fillRect(x*sx,y*sy,sx*2+1,sy*2+1);
-  }
-  npcs.forEach(n=>{ mmCtx.fillStyle='#f39c12'; mmCtx.fillRect(n.x/TILE*sx-1,n.y/TILE*sy-1,2,2); });
-  enemies.forEach(e=>{ if(!e.alive)return; mmCtx.fillStyle='#e74c3c'; mmCtx.fillRect(e.x/TILE*sx-1,e.y/TILE*sy-1,2,2); });
-  mmCtx.fillStyle='#4a9eff'; mmCtx.fillRect(player.x/TILE*sx-2,player.y/TILE*sy-2,4,4);
-  mmCtx.strokeStyle='rgba(74,158,255,0.4)'; mmCtx.lineWidth=0.5;
-  mmCtx.strokeRect(cam.x/TILE*sx,cam.y/TILE*sy,W/TILE*sx,H/TILE*sy);
-}
-
-function gameLoop() {
-  if (!gameRunning) return;
-  ctx.clearRect(0,0,W,H);
-  update(); drawWorld(); drawDecorations(); drawNPCs(); drawEnemies();
-  drawBullets(); drawParticles(); drawPlayer(); drawDamageNumbers(); drawAtmosphere();
-  requestAnimationFrame(gameLoop);
-}
-
-function startGame() {
-  document.getElementById('splash').style.display='none';
-  gameRunning=true;
-  showZoneBanner('BASE HOME','Builders of Base · Enter the World');
-  setTimeout(()=>addNotif('Welcome, Builder_One'),800);
-  setTimeout(()=>addNotif('Faction: Builders · Heritage Unlocked'),1800);
-  setTimeout(()=>addNotif('247 players online in this region'),2800);
-  gameLoop();
-}
-
-document.addEventListener('keydown',e=>{
-  keys[e.key.toLowerCase()]=true;
-  if (e.key===' ') { e.preventDefault(); if(!player.dodging&&player.stamina>20){player.dodging=true;player.dodgeTimer=12;player.invincible=12;} }
-});
-document.addEventListener('keyup',e=>{ keys[e.key.toLowerCase()]=false; });
-canvas.addEventListener('mousemove',e=>{ const r=canvas.getBoundingClientRect(); mouseX=e.clientX-r.left; mouseY=e.clientY-r.top; });
-canvas.addEventListener('mousedown',e=>{ if(e.button===0) player.shooting=true; });
-canvas.addEventListener('mouseup',e=>{ if(e.button===0) player.shooting=false; });
-canvas.addEventListener('contextmenu',e=>e.preventDefault());
-
-initWorld();
 </script>
 </body>
 </html>
