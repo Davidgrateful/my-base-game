@@ -91,6 +91,36 @@ export function createScene(canvas, { still, onSky }) {
     const nut = add(g, new CylinderGeometry(.42, .42, .28, 6), mat('#1d1700'), .75, .42, .35); nut.rotation.x = Math.PI / 2; const hole = add(g, new CylinderGeometry(.2, .2, .3, 24), accent, .75, .42, .355); hole.rotation.x = Math.PI / 2;
   });
 
+  prop('tech', g => {
+    const grey = mat('#dfe6f2', { metalness: .35, roughness: .35 });
+    add(g, box(2, .1, 1.25, .05), grey, -.2, .3, .15); add(g, box(1.7, .02, .6, .01), dark, -.2, .36, 0);
+    const lid = new Group(); lid.position.set(-.2, .34, -.45); lid.rotation.x = -.22; g.add(lid);
+    add(lid, box(2, 1.36, .09, .05), grey, 0, .7, 0); add(lid, box(1.82, 1.18, .02, .01), mat('#0b2f3a'), 0, .7, .045);
+    [[.95, .95, '#d6f74c'], [1.3, .75, '#ffffff'], [.7, .55, '#4fd1c5']].forEach(([w, y, c]) => add(lid, box(w, .1, .02, .01), mat(c, { emissive: c, emissiveIntensity: .5 }), (w - 1.5) / 2, y, .065, false));
+    const h = new Group(); h.position.set(1.12, .86, .25); h.rotation.y = -.5; g.add(h);
+    add(h, new TorusGeometry(.46, .07, 14, 40, Math.PI), accent, 0, 0, 0); for (const x of [-.46, .46]) { const c = add(h, new CylinderGeometry(.22, .22, .2, 28), dark, x, -.08, 0); c.rotation.z = Math.PI / 2 }
+  });
+  prop('property', g => {
+    add(g, box(1.7, 1.05, 1.2, .05), white, -.15, .72, 0);
+    const top = add(g, new ConeGeometry(1.42, .85, 4), mat('#c4512d'), -.15, 1.64, 0); top.rotation.y = Math.PI / 4; top.scale.z = .8;
+    add(g, box(.36, .62, .06, .03), mat('#8a4b24'), -.15, .56, .6); for (const x of [-.68, .38]) add(g, box(.34, .34, .05, .03), mat('#ffd98a', { emissive: '#ffb84d', emissiveIntensity: .5 }), x, .82, .6);
+    const k = new Group(); k.position.set(1.12, 1.05, .5); k.rotation.z = .35; g.add(k); const gold2 = mat('#ffc93d', { metalness: .45, roughness: .3 });
+    add(k, new TorusGeometry(.22, .075, 14, 32), gold2, 0, .3, 0); add(k, box(.1, .85, .1, .03), gold2, 0, -.32, 0); add(k, box(.26, .09, .09, .02), gold2, .14, -.55, 0); add(k, box(.2, .09, .09, .02), gold2, .11, -.36, 0);
+  });
+  prop('school', g => {
+    [['#e4572e', 1.9, 0], ['#ffe27a', 1.7, .12], ['#2a9d6f', 1.8, -.1]].forEach(([c, w, r], i) => { const b = new Group(); b.position.y = .4 + i * .3; b.rotation.y = r; g.add(b); add(b, box(w, .28, 1.2, .04), mat(c)); add(b, box(w - .1, .2, 1.18, .02), white, .08, 0, .04) });
+    const cap = new Group(); cap.position.set(0, 1.3, 0); cap.rotation.set(.12, .5, .08); g.add(cap); const ink = mat('#16233f', { roughness: .5 });
+    add(cap, new CylinderGeometry(.5, .46, .34, 32), ink, 0, .06, 0); add(cap, box(1.5, .08, 1.5, .03), ink, 0, .27, 0); add(cap, new SphereGeometry(.07, 14, 10), mat('#ffc93d'), 0, .33, 0);
+    const cord = add(cap, new CylinderGeometry(.02, .02, .78, 8), mat('#ffc93d'), .37, .33, .1); cord.rotation.z = Math.PI / 2; add(cap, new CylinderGeometry(.03, .08, .4, 12), mat('#ffc93d'), .77, .1, .1);
+  });
+  prop('events', g => {
+    const icing = mat('#fff3f8', { roughness: .4 });
+    add(g, new CylinderGeometry(.85, .85, .5, 44), icing, -.25, .5, 0); add(g, new CylinderGeometry(.55, .55, .45, 40), main, -.25, .97, 0);
+    for (let i = 0; i < 16; i++) add(g, new SphereGeometry(.1, 12, 10), main, -.25 + Math.cos(i * Math.PI / 8) * .83, .73, Math.sin(i * Math.PI / 8) * .83); for (let i = 0; i < 12; i++) add(g, new SphereGeometry(.08, 12, 10), icing, -.25 + Math.cos(i * Math.PI / 6) * .52, 1.2, Math.sin(i * Math.PI / 6) * .52);
+    for (const x of [-.45, -.25, -.05]) { add(g, new CylinderGeometry(.035, .035, .34, 10), accent, x, 1.36, 0); const f = add(g, new SphereGeometry(.06, 12, 10), new MeshBasicMaterial({ color: '#ffb52e' }), x, 1.6, 0, false); f.scale.y = 1.6 }
+    [['#ffe14d', .95, 1.75, .1], ['#4fc3ff', 1.35, 1.35, -.15], ['#ff7ab8', .75, 1.2, -.45]].forEach(([c, x, y, z]) => { const b = add(g, new SphereGeometry(.34, 28, 20), mat(c, { roughness: .25 }), x, y, z); b.scale.y = 1.15; add(g, new CylinderGeometry(.012, .012, y - .4, 6), white, x, y / 2 + .02, z) });
+  });
+
   // phone, bigger than the shop
   const phone = new Group(); phone.position.set(-2.05, 2.72, 1.95); phone.rotation.y = .2; world.add(phone);
   add(phone, box(2.5, 5.1, .32, .15), dark); add(phone, box(.06, .7, .12, .03), dark, 1.27, .8, 0);

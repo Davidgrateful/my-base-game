@@ -58,8 +58,8 @@ nav a{display:flex;align-items:center;min-height:44px;color:#fff;font-weight:600
 .say>p{margin-top:18px;max-width:46ch;font-size:18px;color:#e4ebff}
 .try{margin-top:30px;padding:22px;border-radius:24px;background:#fff;color:#0f1424;max-width:560px}
 .try .field{margin-top:6px}
-.kinds{border:0;margin:18px 0 20px;padding:0}.kinds>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.kinds label{position:relative;display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:#e9edf8;cursor:pointer}
+.kinds{border:0;margin:18px 0 20px;padding:0}.kinds>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,104px),1fr));gap:8px;margin-top:8px}
+.kinds label{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:99px;background:#e9edf8;cursor:pointer}
 .kinds input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .kinds label:has(:checked){background:#0f1424;color:#fff}.try label:has(:focus-visible){outline:3px solid var(--cobalt);outline-offset:3px}.try :focus-visible{outline-color:var(--cobalt)}
 .try .btn{width:100%}
@@ -72,8 +72,8 @@ nav a{display:flex;align-items:center;min-height:44px;color:#fff;font-weight:600
 .site b{display:block;font-size:27px;line-height:1.08;font-stretch:112%;letter-spacing:-.02em;overflow-wrap:anywhere;min-height:2.16em;display:flex;align-items:flex-end}
 .site span{display:block;margin-top:6px;font-size:15px}
 .site svg{display:none;width:100%;height:142px;margin-top:8px}
-.phone[data-k=food] .d-food,.phone[data-k=fashion] .d-fashion,.phone[data-k=beauty] .d-beauty,.phone[data-k=repairs] .d-repairs{display:block}
-.phone[data-k=fashion]{--c:#4b2a86;--a:#ffb35c}.phone[data-k=beauty]{--c:#f6bccb;--t:#3d0f22;--a:#a3214f}.phone[data-k=repairs]{--c:#f5bd1f;--t:#1d1700;--a:#1d1700}
+.phone[data-k=food] .d-food,.phone[data-k=fashion] .d-fashion,.phone[data-k=beauty] .d-beauty,.phone[data-k=repairs] .d-repairs,.phone[data-k=tech] .d-tech,.phone[data-k=property] .d-property,.phone[data-k=school] .d-school,.phone[data-k=events] .d-events{display:block}
+.phone[data-k=fashion]{--c:#4b2a86;--a:#ffb35c}.phone[data-k=beauty]{--c:#f6bccb;--t:#3d0f22;--a:#a3214f}.phone[data-k=repairs]{--c:#f5bd1f;--t:#1d1700;--a:#1d1700}.phone[data-k=tech]{--c:#0b7566;--a:#d6f74c}.phone[data-k=property]{--c:#2f6b3a;--a:#ffe3a8}.phone[data-k=school]{--c:#7ec8f2;--t:#0b2740;--a:#0b2740}.phone[data-k=events]{--c:#c81e74;--a:#ffe14d}
 .items{list-style:none;margin:0;padding:8px 20px}
 .items li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #e3e6ee;font-size:15px}.items b{font-weight:700;white-space:nowrap}
 .order{margin:8px 20px;padding:13px;border-radius:12px;background:#0f1424;color:#fff;font-size:15px;font-weight:700;text-align:center}
@@ -164,7 +164,7 @@ footer{padding:44px 0 110px;color:var(--soft)}footer b{color:var(--ink);font-siz
 }
 @media(max-width:640px){
   .job,.job.a,.job.b{grid-column:1/-1}.jobs{grid-template-columns:minmax(0,1fr);gap:36px}
-  .stage{padding-top:18px;gap:22px}.say>p{margin-top:12px;font-size:17px}.try{margin-top:20px;padding:18px}.kinds{margin:14px 0 16px}.kinds>div{gap:6px}.kinds label{padding:0 10px;font-size:15px}
+  .stage{padding-top:18px;gap:22px}.say>p{margin-top:12px;font-size:17px}.try{margin-top:20px;padding:18px}.kinds{margin:14px 0 16px}.kinds>div{gap:6px}.kinds>div{grid-template-columns:repeat(4,1fr)}.kinds label{padding:0 2px;font-size:14px;letter-spacing:-.02em}
   .panel strong{margin-top:18px;font-size:38px}
   .larger li{grid-template-columns:minmax(0,1fr)}.larger p{grid-row:auto}
 }
@@ -180,7 +180,7 @@ footer{padding:44px 0 110px;color:var(--soft)}footer b{color:var(--ink);font-siz
 .mode:hover::before{background:#ffffff4d}
 html,body{overflow-x:clip}
 @media(max-width:640px){.hero nav{gap:12px}.hero nav b,.hero nav a{white-space:nowrap}.hero nav b{font-size:18px}.hero nav a{font-size:15px}.mode{width:60px}.mode[aria-checked=true] i{transform:translateX(26px)}}
-@media(max-width:350px){.hero nav a:last-child{display:none}}
+@media(max-width:350px){.hero nav a:last-child{display:none}.try .kinds>div{gap:4px}.try .kinds label{padding:0;font-size:13px}}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 /* ---- movement and depth ---- */
 .hero{background:var(--sky,var(--cobalt))}
@@ -251,11 +251,11 @@ details::details-content{height:0;overflow:clip;transition:height .35s cubic-bez
 <form class="try" id="try">
 <label for="t-name">Your business name</label>
 <input class="field" id="t-name" maxlength="28" enterkeyhint="done" autocomplete="organization" placeholder="Ada’s Kitchen">
-<fieldset class="kinds"><legend>What do you sell?</legend><div>
+<fieldset class="kinds"><legend>What is your business?</legend><div>
 <label><input type="radio" name="kind" value="food" checked>Food</label>
 <label><input type="radio" name="kind" value="fashion">Fashion</label>
 <label><input type="radio" name="kind" value="beauty">Beauty</label>
-<label><input type="radio" name="kind" value="repairs">Repairs</label></div></fieldset>
+<label><input type="radio" name="kind" value="repairs">Repairs</label><label><input type="radio" name="kind" value="tech">Tech</label><label><input type="radio" name="kind" value="property">Property</label><label><input type="radio" name="kind" value="school">School</label><label><input type="radio" name="kind" value="events">Events</label></div></fieldset>
 <button class="btn go" type="submit">Ask David to build it</button>
 </form>
 </div>
@@ -270,6 +270,10 @@ details::details-content{height:0;overflow:clip;transition:height .35s cubic-bez
 <svg class="d-fashion" viewBox="0 0 260 142"><path d="M130 20q0-12 10-12M130 20l-46 18h92z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M106 30l24 12 24-12 54 34-18 28-22-12v62H92V80L70 92 52 64z" fill="#ffb35c"/><path d="M130 42v50" stroke="#4b2a86" stroke-width="4"/><path d="M106 30l24 12 24-12-8 34h-32z" fill="#fff"/><path d="M92 122h76" stroke="#4b2a86" stroke-width="6" stroke-dasharray="8 6"/></svg>
 <svg class="d-beauty" viewBox="0 0 260 142"><ellipse cx="130" cy="130" rx="104" ry="8" fill="#e597ab"/><rect x="62" y="46" width="46" height="84" rx="10" fill="#a3214f"/><rect x="74" y="24" width="22" height="24" rx="4" fill="#3d0f22"/><rect x="62" y="74" width="46" height="26" fill="#fff"/><rect x="122" y="84" width="76" height="46" rx="12" fill="#fff"/><rect x="118" y="70" width="84" height="20" rx="6" fill="#3d0f22"/><circle cx="160" cy="42" r="18" fill="#a3214f"/><circle cx="160" cy="42" r="7" fill="#fff"/></svg>
 <svg class="d-repairs" viewBox="0 0 260 142"><rect x="60" y="54" width="140" height="80" rx="12" fill="#1d1700"/><path d="M104 54V38q0-8 8-8h36q8 0 8 8v16" fill="none" stroke="#1d1700" stroke-width="9"/><path d="M60 88h140" stroke="#f5bd1f" stroke-width="5"/><rect x="116" y="78" width="28" height="22" rx="4" fill="#fff"/><path d="M222 134V86" stroke="#1d1700" stroke-width="7"/><rect x="211" y="34" width="22" height="54" rx="9" fill="#fff"/><path d="M218 44v32M226 44v32" stroke="#f5bd1f" stroke-width="3"/><path d="M216 134h12" stroke="#1d1700" stroke-width="6"/></svg>
+<svg class="d-tech" viewBox="0 0 260 142"><rect x="62" y="20" width="136" height="92" rx="10" fill="#06302b"/><path d="M80 44h56M80 62h84M80 80h40" stroke="#d6f74c" stroke-width="8" stroke-linecap="round"/><path d="M42 114h176l-10 16H52z" fill="#fff"/></svg>
+<svg class="d-property" viewBox="0 0 260 142"><ellipse cx="130" cy="130" rx="104" ry="8" fill="#21502a"/><path d="M72 66h116v64H72z" fill="#fff"/><path d="M56 70l74-52 74 52z" fill="#ffe3a8"/><path d="M118 92h24v38h-24z" fill="#1d3a22"/><path d="M84 82h22v20H84zM154 82h22v20h-22z" fill="#ffc95c"/></svg>
+<svg class="d-school" viewBox="0 0 260 142"><rect x="70" y="108" width="124" height="20" rx="4" fill="#e4572e"/><rect x="80" y="88" width="108" height="20" rx="4" fill="#fff"/><path d="M96 50v28q34 16 68 0V50z" fill="#16233f"/><path d="M130 14l74 28-74 28-74-28z" fill="#0b2740"/><path d="M196 44v32" stroke="#ffe27a" stroke-width="5"/><circle cx="196" cy="80" r="7" fill="#ffe27a"/></svg>
+<svg class="d-events" viewBox="0 0 260 142"><rect x="68" y="86" width="104" height="44" rx="8" fill="#fff"/><rect x="88" y="56" width="64" height="32" rx="7" fill="#ffe14d"/><path d="M68 100q13 12 26 0t26 0 26 0 26 0" fill="none" stroke="#c81e74" stroke-width="6"/><path d="M108 56V38M132 56V38" stroke="#fff" stroke-width="6"/><circle cx="108" cy="32" r="5" fill="#ffe14d"/><circle cx="132" cy="32" r="5" fill="#ffe14d"/><path d="M200 60v70" stroke="#fff" stroke-width="2"/><ellipse cx="200" cy="38" rx="20" ry="24" fill="#ffe14d"/></svg>
 </div>
 <ul class="items" id="p-items"></ul>
 <div class="order" id="p-order"></div>
@@ -372,7 +376,11 @@ const KINDS = {
   food:    {c:'#c4351d',t:'#fff',a:'#ffd25e',ta:'#3a1206',big:'Hot today', name:'Ada’s Kitchen', line:'Hot meals, delivered today', items:[['Jollof and chicken',4500],['Egusi and swallow',5000],['Small chops tray',12000]], order:'Order now', ping:'New order'},
   fashion: {c:'#4b2a86',t:'#fff',a:'#ffb35c',ta:'#2a1450',big:'New in', name:'Zuri Stitches', line:'Made to your measurements', items:[['Two-piece kaftan',45000],['Ankara gown',38000],['Senator wear',52000]], order:'Send your measurements', ping:'New order'},
   beauty:  {c:'#f6bccb',t:'#3d0f22',a:'#a3214f',ta:'#fff',big:'Glow up', name:'Glow by Tola', line:'Hair, nails and skin', items:[['Knotless braids',25000],['Gel nails',12000],['Facial',18000]], order:'Book a time', ping:'New booking'},
-  repairs: {c:'#f5bd1f',t:'#1d1700',a:'#1d1700',ta:'#ffd95e',big:'Fixed', name:'FixIt Emeka', line:'Phones, fridges and generators', items:[['Phone screen',20000],['Fridge gas refill',25000],['Generator service',15000]], order:'Request a visit', ping:'New booking'}
+  repairs: {c:'#f5bd1f',t:'#1d1700',a:'#1d1700',ta:'#ffd95e',big:'Fixed', name:'FixIt Emeka', line:'Phones, fridges and generators', items:[['Phone screen',20000],['Fridge gas refill',25000],['Generator service',15000]], order:'Request a visit', ping:'New booking'},
+  tech:    {c:'#0b7566',t:'#fff',a:'#d6f74c',ta:'#06302b',big:'In stock', name:'Byte Hub', line:'Phones, laptops and gadgets', items:[['Wireless earbuds',35000],['Power bank',28000],['Used laptop',320000]], order:'Buy now', ping:'New order'},
+  property:{c:'#2f6b3a',t:'#fff',a:'#ffe3a8',ta:'#1d3a22',big:'To let', name:'Haven Homes', line:'Flats, houses and land', items:[['Self-contain, 1 year',600000],['2-bed flat, 1 year',2500000],['Half plot of land',4000000]], order:'Book a viewing', ping:'New enquiry'},
+  school:  {c:'#7ec8f2',t:'#0b2740',a:'#0b2740',ta:'#ffe27a',big:'Enrol now', name:'Bright Steps', line:'Nursery to secondary', items:[['Holiday lessons',40000],['Term fees',120000],['Uniform set',25000]], order:'Apply for a place', ping:'New payment'},
+  events:  {c:'#c81e74',t:'#fff',a:'#ffe14d',ta:'#4a0a2b',big:'Let’s party', name:'Party by Kemi', line:'Decor, cakes and rentals', items:[['Event cake',85000],['Hall decor',350000],['100 chairs',30000]], order:'Check my date', ping:'New booking'}
 };
 let shop = null;
 const kind = () => document.querySelector('[name=kind]:checked').value;
