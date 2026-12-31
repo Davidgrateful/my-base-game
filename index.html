@@ -89,7 +89,6 @@ nav a{display:flex;align-items:center;min-height:44px;color:#fff;font-weight:600
 .pic{display:flex;height:clamp(230px,30vw,370px);padding:clamp(20px,3vw,40px) clamp(20px,3vw,40px) 0;border-radius:var(--r);overflow:hidden;background:var(--p)}
 .pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left;border-radius:14px 14px 0 0;box-shadow:0 10px 34px #0003}
 .job h3{margin-top:18px}.job p{color:var(--soft);margin-top:4px}
-.job a.to{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px}
 .job.main{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end}
 .job.main .pic{position:relative;height:clamp(250px,40vw,480px)}
 .job.main .pic img.ph{position:absolute;right:clamp(16px,3vw,44px);bottom:-8%;width:clamp(96px,17vw,200px);height:auto;aspect-ratio:1/2;border:5px solid #0f1424;border-radius:clamp(16px,2.4vw,28px)}
@@ -186,7 +185,7 @@ html,body{overflow-x:clip}
 .btn.chat{position:fixed}
 .btn::after{content:"";position:absolute;inset:0 auto 0 -60%;width:40%;background:linear-gradient(100deg,#fff0,#ffffff8c,#fff0);transform:skewX(-18deg);pointer-events:none}
 .btn:active,.ctl button:active,.kinds label:active{transform:scale(.96)}
-nav a:not(:last-child),.job a.to,.larger a{transition:color .2s}
+nav a:not(:last-child),.larger a{transition:color .2s}
 .kinds label,.kind2 label{transition:background .25s,color .25s,transform .2s}
 .job h3{transition:transform .35s}
 .pic,.tier{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.3,1),box-shadow .4s}
@@ -281,14 +280,14 @@ details::details-content{height:0;overflow:clip;transition:height .35s cubic-bez
 
 <section id="work" style="padding-top:0"><div class="wrap">
 <h2>Things I have built</h2>
-<p class="intro">Open them on your phone and judge for yourself.</p>
+<p class="intro">A look at my own products and client work.</p>
 <div class="jobs">
 <article class="job main"><div class="pic" style="--p:#bfe5d5"><img src="work/onmark.jpg" width="960" height="600" loading="lazy" alt="onMark home page on a computer"><img class="ph" src="work/onmark-phone.jpg" width="420" height="840" loading="lazy" alt="onMark home page on a phone"></div>
-<div><h3>onMark</h3><p>My own product. Rent, tenants and receipts for Nigerian landlords, in one app that works on any phone.</p><a class="to" href="https://on-mark.vercel.app/" target="_blank" rel="noopener">Visit onMark</a></div></article>
-<article class="job a"><div class="pic" style="--p:#ffc93d"><img src="work/savory.jpg" width="960" height="600" loading="lazy" alt="Savory showing meals, prices and a map of Uturu"></div><h3>Savory</h3><p>My own product, now in demo. Food from places around ABSU, Uturu, with live delivery tracking.</p><a class="to" href="https://savory-absu.vercel.app/" target="_blank" rel="noopener">Visit Savory</a></article>
-<article class="job b"><div class="pic" style="--p:#b9cdf8"><img src="work/blue.jpg" width="960" height="600" loading="lazy" alt="Blue home page" style="object-position:top"></div><h3>Blue</h3><p>My own product. An assistant for tokenized assets: ask in plain English, approve before anything moves.</p><a class="to" href="https://blueai-pi.vercel.app/" target="_blank" rel="noopener">Visit Blue</a></article>
-<article class="job b"><div class="pic" style="--p:#e2b04a"><img src="work/bify.jpg" width="960" height="600" loading="lazy" alt="BIFY home page" style="object-position:top"></div><h3>BIFY</h3><p>Client website. I helped with web design and ideas, and ran its projects and social media.</p><a class="to" href="https://www.bify.io" target="_blank" rel="noopener">Visit BIFY</a></article>
-<article class="job a"><div class="pic" style="--p:#3ddc84"><img src="work/raid-shooter.jpg" width="960" height="600" loading="lazy" alt="Raid Shooter being played"></div><h3>Raid Shooter</h3><p>My own game. A free arcade shooter that runs in the browser, with a leaderboard.</p><a class="to" href="https://raidshooter.xyz" target="_blank" rel="noopener">Play Raid Shooter</a></article>
+<div><h3>onMark</h3><p>My own product. Rent, tenants and receipts for Nigerian landlords, in one app that works on any phone.</p></div></article>
+<article class="job a"><div class="pic" style="--p:#ffc93d"><img src="work/savory.jpg" width="960" height="600" loading="lazy" alt="Savory showing meals, prices and a map of Uturu"></div><h3>Savory</h3><p>My own product, now in demo. Food from places around ABSU, Uturu, with live delivery tracking.</p></article>
+<article class="job b"><div class="pic" style="--p:#b9cdf8"><img src="work/blue.jpg" width="960" height="600" loading="lazy" alt="Blue home page" style="object-position:top"></div><h3>Blue</h3><p>My own product. An assistant for tokenized assets: ask in plain English, approve before anything moves.</p></article>
+<article class="job b"><div class="pic" style="--p:#e2b04a"><img src="work/bify.jpg" width="960" height="600" loading="lazy" alt="BIFY home page" style="object-position:top"></div><h3>BIFY</h3><p>Client website. I helped with web design and ideas, and ran its projects and social media.</p></article>
+<article class="job a"><div class="pic" style="--p:#3ddc84"><img src="work/raid-shooter.jpg" width="960" height="600" loading="lazy" alt="Raid Shooter being played"></div><h3>Raid Shooter</h3><p>My own game. A free arcade shooter that runs in the browser, with a leaderboard.</p></article>
 </div></div></section>
 
 <!-- Prices live here: change the text and the matching data-price together. -->
@@ -321,7 +320,7 @@ details::details-content{height:0;overflow:clip;transition:height .35s cubic-bez
 
 <section class="me"><div class="wrap">
 <div><h2>I am David Grateful. The person you talk to is the person building it.</h2>
-<p>I have worked as a product designer at Itex on Payvice, an app for payments and transfers. I started in marketing and community work, so I also think about how your customers will find the site and what they need to read on it.</p></div>
+<p>I started in marketing and community work, so I also think about how your customers will find the site and what they need to read on it.</p></div>
 <div class="cube" aria-hidden="true"><div><img src="work/onmark-phone.jpg" alt="" loading="lazy" style="object-position:top"><img src="work/savory.jpg" alt="" loading="lazy" style="object-position:left"><img src="work/blue.jpg" alt="" loading="lazy"><img src="work/bify.jpg" alt="" loading="lazy"><i></i></div></div>
 </div></section>
 
