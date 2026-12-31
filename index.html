@@ -27,7 +27,7 @@ html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{margin:0;text-wrap:balance}
 h1,h2{font-weight:700;font-stretch:118%;letter-spacing:-.03em;line-height:1.04}
-h1{font-size:clamp(35px,4.7vw,64px)} h2{font-size:clamp(29px,3.9vw,50px)}
+h1{font-size:clamp(35px,4.35vw,58px)} h2{font-size:clamp(29px,3.9vw,50px)}
 h3{font-size:22px;font-weight:700;font-stretch:108%;letter-spacing:-.015em;line-height:1.2}
 p{margin:0;max-width:60ch} a{color:var(--link)}
 .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
@@ -47,7 +47,7 @@ label,legend{font-weight:650;font-size:16px}legend{padding:0}
 nav{display:flex;align-items:center;gap:4px 26px;padding-top:20px}
 nav b{margin-right:auto;font-size:20px;font-stretch:112%;letter-spacing:-.02em}
 nav a{display:flex;align-items:center;min-height:44px;color:#fff;font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:5px}
-.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,6vw,88px);padding-top:clamp(28px,4.5vw,60px)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);padding-top:clamp(28px,4.5vw,60px)}
 .say{padding-bottom:clamp(36px,5vw,72px);align-self:center}
 .say>p{margin-top:18px;max-width:46ch;font-size:18px;color:#e4ebff}
 .try{margin-top:30px;padding:22px;border-radius:24px;background:#fff;color:#0f1424;max-width:560px}
@@ -162,6 +162,61 @@ footer{padding:44px 0 110px;color:var(--soft)}footer b{color:var(--ink);font-siz
   .panel strong{margin-top:18px;font-size:38px}
   .larger li{grid-template-columns:minmax(0,1fr)}.larger p{grid-row:auto}
 }
+
+/* ---- movement and depth ---- */
+.hero{background:var(--sky,var(--cobalt))}
+.view{position:relative}
+.world{display:none;width:calc(100% + 70px);margin-inline:-24px -46px;height:clamp(420px,44vw,580px);cursor:grab}.world:active{cursor:grabbing}
+.is3d .world{display:block}.is3d .phone{display:none}.is3d .view{justify-content:center;min-width:0}.say>p{text-wrap:pretty}
+.ctl{display:none;gap:8px;justify-content:center;padding:4px 0 24px}.is3d .ctl{display:flex}
+.ctl button{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:#ffffff26;color:#fff;font:650 15px Archivo,system-ui,sans-serif;cursor:pointer;transition:background .2s,transform .2s}.ctl button:hover{background:#ffffff40}
+.btn{position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.2,.9,.3,1.4),background .2s,box-shadow .25s}
+.btn.chat{position:fixed}
+.btn::after{content:"";position:absolute;inset:0 auto 0 -60%;width:40%;background:linear-gradient(100deg,#fff0,#ffffff8c,#fff0);transform:skewX(-18deg);pointer-events:none}
+.btn:active,.ctl button:active,.kinds label:active{transform:scale(.96)}
+nav a:not(:last-child),.job a.to,.larger a{transition:color .2s}
+.kinds label,.kind2 label{transition:background .25s,color .25s,transform .2s}
+.job h3{transition:transform .35s}
+.pic,.tier{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.3,1),box-shadow .4s}
+.pic img{transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.tier{transform-style:preserve-3d}
+.panel,.tier .btn{transition:transform .45s cubic-bezier(.2,.8,.3,1),background .2s}
+.larger li{transition:padding .35s cubic-bezier(.2,.8,.3,1),background .25s;border-radius:0}
+@media(hover:hover){
+  .btn:hover{transform:translateY(-3px);box-shadow:0 10px 22px #0004}.btn:hover::after{left:130%;transition:left .65s}
+  .kinds label:hover{transform:translateY(-3px)}
+  .job:hover .pic{box-shadow:0 26px 44px -22px #0008}
+  .job:hover .pic img:not(.ph){transform:translate(var(--mx,0),calc(var(--my,0px) - 10px)) scale(1.03)}
+  .job:hover .pic .ph{transform:translate(calc(var(--mx,0px)*-2),calc(var(--my,0px)*-2 - 26px)) rotate(-3deg)}
+  .tier:hover{box-shadow:0 34px 50px -26px #0f14248c}.tier:hover .panel{transform:translateZ(46px)}.tier .btn:hover,.tier:hover .btn{transform:translateZ(30px)}
+  .larger li:hover{padding-inline:18px;background:var(--card)}
+  summary:hover{color:var(--link)}
+}
+summary::after{transition:transform .3s}details[open] summary::after{transform:rotate(180deg)}
+:root{interpolate-size:allow-keywords}
+details::details-content{height:0;overflow:clip;transition:height .35s cubic-bezier(.2,.8,.3,1),content-visibility .35s allow-discrete}details[open]::details-content{height:auto}
+.back b{display:inline-block}.back b.bump{animation:bump .4s}@keyframes bump{40%{transform:translateY(-5px) scale(1.12)}}
+.talk pre.bump{animation:say .35s}@keyframes say{from{transform:scale(.97);transform-origin:right top}}
+/* shown first, so nothing is hidden if scripts fail; .move is added by script */
+.move .rise{opacity:0;transform:perspective(1200px) translateY(70px) rotateX(-16deg);transform-origin:50% 100%}
+.move .rise.on{opacity:1;transform:none;transition:opacity .6s,transform .9s cubic-bezier(.2,.8,.25,1);transition-delay:var(--d,0s)}
+.why span{color:var(--soft);opacity:.55;transition:opacity .35s,color .35s}.why span.lit{color:var(--ink);opacity:1}
+.steps{--p:1}.steps li,.steps li:last-child{border-color:var(--line);border-image:none}
+.steps::before{content:"";position:absolute;z-index:1;top:0;left:0;height:3px;width:100%;background:var(--ink);transform:scaleX(var(--p));transform-origin:0 0}
+.steps{position:relative}.steps li::before{z-index:2;background:var(--line);transition:background .3s,transform .4s cubic-bezier(.2,.9,.3,1.8)}.steps li.lit::before{background:var(--ink);transform:scale(1.25)}
+.due{transition:transform .4s cubic-bezier(.2,.9,.3,1.6)}.move .steps li:not(.lit) .due{transform:scale(.8)}
+/* project cube */
+.me .wrap{align-items:center}.me .wrap>div p{margin-top:20px}
+.cube{--s:clamp(190px,23vw,280px);width:var(--s);height:var(--s);margin:clamp(28px,5vw,56px) auto;perspective:1100px}
+.cube>div{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(-32deg);animation:spin 26s linear infinite}
+.cube:hover>div{animation-play-state:paused}
+@keyframes spin{from{transform:rotateX(-22deg) rotateY(-32deg)}to{transform:rotateX(-22deg) rotateY(-392deg)}}
+.cube img,.cube i{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px;border:5px solid #fff;background:#fff;backface-visibility:hidden}
+.cube i{background:var(--lime);border-color:var(--lime)}
+.cube :nth-child(1){transform:translateZ(calc(var(--s)/2))}.cube :nth-child(2){transform:rotateY(90deg) translateZ(calc(var(--s)/2))}.cube :nth-child(3){transform:rotateY(180deg) translateZ(calc(var(--s)/2))}.cube :nth-child(4){transform:rotateY(270deg) translateZ(calc(var(--s)/2))}.cube :nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--s)/2))}
+.still .cube>div{animation-play-state:paused}
+@media(max-width:900px){.world{width:calc(100% + 32px);margin-inline:-16px;height:min(104vw,560px)}.steps::before{left:0;top:0;width:3px;height:100%;transform:scaleY(var(--p))}}
+@media(max-width:350px){.hero nav a{white-space:nowrap;font-size:15px}.ctl button{padding:0 12px;font-size:14px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -187,6 +242,7 @@ footer{padding:44px 0 110px;color:var(--soft)}footer b{color:var(--ink);font-siz
 </div>
 <figure class="view">
 <figcaption>A quick example. Yours is designed for you.</figcaption>
+<canvas class="world" id="world" aria-hidden="true"></canvas>
 <div class="phone" id="phone" data-k="food" aria-hidden="true">
 <div class="ping in" id="ping"><b id="p-title"></b><span id="p-text"></span></div>
 <div class="bar"><span>11:42</span><span>Open</span></div>
@@ -199,6 +255,7 @@ footer{padding:44px 0 110px;color:var(--soft)}footer b{color:var(--ink);font-siz
 <ul class="items" id="p-items"></ul>
 <div class="order" id="p-order"></div>
 </div>
+<div class="ctl"><button type="button" id="open">Open the shop</button><button type="button" id="pause">Pause movement</button></div>
 </figure>
 </div></div>
 </header>
@@ -247,8 +304,9 @@ footer{padding:44px 0 110px;color:var(--soft)}footer b{color:var(--ink);font-siz
 </ol></div></section>
 
 <section class="me"><div class="wrap">
-<h2>I am David Grateful. The person you talk to is the person building it.</h2>
-<p>I have worked as a product designer at Itex on Payvice, an app for payments and transfers. I started in marketing and community work, so I also think about how your customers will find the site and what they need to read on it.</p>
+<div><h2>I am David Grateful. The person you talk to is the person building it.</h2>
+<p>I have worked as a product designer at Itex on Payvice, an app for payments and transfers. I started in marketing and community work, so I also think about how your customers will find the site and what they need to read on it.</p></div>
+<div class="cube" aria-hidden="true"><div><img src="work/onmark-phone.jpg" alt="" loading="lazy" style="object-position:top"><img src="work/savory.jpg" alt="" loading="lazy" style="object-position:left"><img src="work/blue.jpg" alt="" loading="lazy"><img src="work/bify.jpg" alt="" loading="lazy"><i></i></div></div>
 </div></section>
 
 <section id="questions"><div class="wrap ask">
@@ -292,11 +350,12 @@ const wa = text => 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(text
 
 // Example sites shown in the phone. Names and prices are made up.
 const KINDS = {
-  food:    {name:'Ada’s Kitchen', line:'Hot meals, delivered today', items:[['Jollof and chicken',4500],['Egusi and swallow',5000],['Small chops tray',12000]], order:'Order now', ping:'New order'},
-  fashion: {name:'Zuri Stitches', line:'Made to your measurements', items:[['Two-piece kaftan',45000],['Ankara gown',38000],['Senator wear',52000]], order:'Send your measurements', ping:'New order'},
-  beauty:  {name:'Glow by Tola', line:'Hair, nails and skin', items:[['Knotless braids',25000],['Gel nails',12000],['Facial',18000]], order:'Book a time', ping:'New booking'},
-  repairs: {name:'FixIt Emeka', line:'Phones, fridges and generators', items:[['Phone screen',20000],['Fridge gas refill',25000],['Generator service',15000]], order:'Request a visit', ping:'New booking'}
+  food:    {c:'#c4351d',t:'#fff',a:'#ffd25e',ta:'#3a1206',big:'Hot today', name:'Ada’s Kitchen', line:'Hot meals, delivered today', items:[['Jollof and chicken',4500],['Egusi and swallow',5000],['Small chops tray',12000]], order:'Order now', ping:'New order'},
+  fashion: {c:'#4b2a86',t:'#fff',a:'#ffb35c',ta:'#2a1450',big:'New in', name:'Zuri Stitches', line:'Made to your measurements', items:[['Two-piece kaftan',45000],['Ankara gown',38000],['Senator wear',52000]], order:'Send your measurements', ping:'New order'},
+  beauty:  {c:'#f6bccb',t:'#3d0f22',a:'#a3214f',ta:'#fff',big:'Glow up', name:'Glow by Tola', line:'Hair, nails and skin', items:[['Knotless braids',25000],['Gel nails',12000],['Facial',18000]], order:'Book a time', ping:'New booking'},
+  repairs: {c:'#f5bd1f',t:'#1d1700',a:'#1d1700',ta:'#ffd95e',big:'Fixed', name:'FixIt Emeka', line:'Phones, fridges and generators', items:[['Phone screen',20000],['Fridge gas refill',25000],['Generator service',15000]], order:'Request a visit', ping:'New booking'}
 };
+let shop = null;
 const kind = () => document.querySelector('[name=kind]:checked').value;
 const preview = () => {
   const k = KINDS[kind()];
@@ -307,11 +366,12 @@ const preview = () => {
   $('p-title').textContent = k.ping + ', 11:42 pm';
   $('p-text').textContent = `${k.items[0][0]}, ${naira(k.items[0][1])}`;
   $('p-items').replaceChildren(...k.items.map(([n,p]) => { const li=document.createElement('li'), b=document.createElement('b'); b.textContent=naira(p); li.append(n,b); return li }));
+  shop?.set({...k, kind:kind(), name:$('p-name').textContent});
 };
 $('t-name').addEventListener('input', preview);
 document.querySelectorAll('[name=kind]').forEach(r => r.addEventListener('change', () => { preview(); const p=$('ping'); p.classList.remove('in'); void p.offsetWidth; p.classList.add('in') }));
 // Enter shows the preview instead of leaving it; the button moves on to the brief.
-$('t-name').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); $('phone').scrollIntoView({block:'nearest'}) } });
+$('t-name').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); document.querySelector('.view').scrollIntoView({block:'center'}) } });
 $('try').addEventListener('submit', e => {
   e.preventDefault();
   const n = $('t-name').value.trim();
@@ -319,6 +379,7 @@ $('try').addEventListener('submit', e => {
   brief(); $('brief').scrollIntoView(); $('b-name').focus({preventScroll:true});
 });
 
+let ready = false;
 const payback = () => {
   const profit = +$('profit').value;
   document.querySelectorAll('.tier').forEach(t => {
@@ -326,7 +387,7 @@ const payback = () => {
     if (!(profit > 0)) { out.textContent = 'Enter your profit on one sale above to see how soon it pays for itself.'; return }
     const s = Math.ceil(t.dataset.price / profit), b = document.createElement('b');
     b.textContent = s.toLocaleString('en-NG') + (s === 1 ? ' extra sale' : ' extra sales');
-    out.replaceChildren('Pays for itself after ', b);
+    out.replaceChildren('Pays for itself after ', b); if (ready) b.className = 'bump';
   });
 };
 $('profit').addEventListener('input', payback);
@@ -334,7 +395,8 @@ $('profit').addEventListener('input', payback);
 const brief = () => {
   const v = i => $(i).value.trim();
   const text = ['Hello David, I want to start a project.', v('b-name') && 'Name: '+v('b-name'), v('b-biz') && 'Business: '+v('b-biz'), 'I need: '+$('b-need').selectedOptions[0].text, 'Timeline: '+v('b-when'), v('b-more') && 'Notes: '+v('b-more')].filter(Boolean).join('\n');
-  $('b-out').textContent = text; $('b-wa').href = wa(text); return text;
+  if ($('b-out').textContent !== text) { $('b-out').textContent = text; if (ready) { $('b-out').classList.remove('bump'); void $('b-out').offsetWidth; $('b-out').classList.add('bump') } }
+  $('b-wa').href = wa(text); return text;
 };
 $('f').addEventListener('input', brief); $('f').addEventListener('submit', e => e.preventDefault());
 document.querySelectorAll('[data-need]').forEach(a => a.addEventListener('click', () => { $('b-need').value = a.dataset.need; brief() }));
@@ -342,7 +404,55 @@ $('b-copy').addEventListener('click', async () => {
   let m = 'Copied'; try { await navigator.clipboard.writeText(brief()) } catch { m = 'Select the text above to copy it' }
   $('b-copy').textContent = m; setTimeout(() => $('b-copy').textContent = 'Copy message', 2500);
 });
-preview(); payback(); brief();
+preview(); payback(); brief(); ready = true;
+
+// ---- movement ----
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement, hero = document.querySelector('.hero');
+
+// The 3D shop loads after the page is usable. The flat phone stays if 3D is missing or data saver is on.
+if (!navigator.connection?.saveData) addEventListener('load', async () => {
+  try {
+    await Promise.all([document.fonts.load('800 40px Archivo', 'Ada₦'), document.fonts.load('500 40px Archivo', 'Ada₦')]);
+    const { createScene } = await import('./scene.js');
+    const made = createScene($('world'), { still: calm, onSky: c => hero.style.setProperty('--sky', c) });
+    root.classList.add('is3d'); shop = made;
+    $('world').addEventListener('webglcontextlost', () => { shop.run(false); shop = null; root.classList.remove('is3d') }); preview();
+    let open = true, paused = calm, inView = true, chosen = false;
+    const go = () => shop?.run(!paused && inView && !document.hidden);
+    const set = o => { open = o; $('open').textContent = o ? 'Close the shop' : 'Open the shop'; shop?.night(!o) };
+    set(!calm); if (!calm) setTimeout(() => chosen || set(false), 2600);
+    $('open').addEventListener('click', () => { chosen = true; set(!open) });
+    if (calm) $('pause').hidden = true;
+    $('pause').addEventListener('click', () => { paused = !paused; root.classList.toggle('still', paused); $('pause').textContent = paused ? 'Play movement' : 'Pause movement'; go() });
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; go() }).observe($('world'));
+    document.addEventListener('visibilitychange', go); new ResizeObserver(() => shop?.size()).observe($('world'));
+    if (matchMedia('(hover: hover)').matches && !calm) hero.addEventListener('pointermove', e => shop?.look(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1));
+    go();
+  } catch (err) { shop = null; root.classList.remove('is3d'); console.warn('3D scene not shown:', err) }
+}, { once: true });
+
+if (!calm) {
+  // Tilt towards the pointer
+  if (matchMedia('(hover: hover)').matches) document.querySelectorAll('.pic,.tier').forEach(el => {
+    const pow = el.matches('.tier') ? 9 : 6;
+    el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      for (const [k, v] of [['--ry', x * pow + 'deg'], ['--rx', -y * pow + 'deg'], ['--mx', -x * 14 + 'px'], ['--my', -y * 14 + 'px']]) el.style.setProperty(k, v) });
+    el.addEventListener('pointerleave', () => ['--ry','--rx','--mx','--my'].forEach(k => el.style.removeProperty(k)));
+  });
+  // Cards swing up as they arrive. The class goes on a wrapper-level element so it never fights the tilt.
+  root.classList.add('move');
+  const arrive = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); arrive.unobserve(e.target); setTimeout(() => e.target.classList.remove('rise','on'), 1600) } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.job,.tier,.larger li,.talk').forEach((el, i) => { el.classList.add('rise'); el.style.setProperty('--d', el.matches('.tier') ? (i % 3) * .1 + 's' : '0s'); arrive.observe(el) });
+  // Words and steps follow the scroll
+  const line = document.querySelector('.why p'), steps = document.querySelector('.steps');
+  line.innerHTML = line.textContent.split(' ').map(w => `<span>${w}</span>`).join(' ');
+  const words = [...line.children], items = [...steps.children];
+  let due = false;
+  const follow = () => { due = false; const h = innerHeight, a = line.getBoundingClientRect(), b = steps.getBoundingClientRect();
+    const w = (h * .85 - a.top) / (a.height + h * .3); words.forEach((s, i) => s.classList.toggle('lit', i / words.length < w));
+    const p = Math.min(1, Math.max(0, (h * .8 - b.top) / (innerWidth > 900 ? h * .42 : b.height))); steps.style.setProperty('--p', p); items.forEach((s, i) => s.classList.toggle('lit', p >= i / 4 + .01)) };
+  addEventListener('scroll', () => { if (!due) { due = true; requestAnimationFrame(follow) } }, { passive: true }); addEventListener('resize', follow); follow();
+}
 
 // Floating chat button: hidden over the opening and the brief, which have their own buttons.
 const seen = new Map(), eye = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target, e.isIntersecting)); $('chat').hidden = [...seen.values()].some(Boolean) });
