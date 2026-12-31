@@ -175,7 +175,7 @@ export function createScene(canvas, { still, onSky }) {
     hemi.intensity = lerp(1.7, .75, n); sun.intensity = lerp(2.7, .85, n); sun.color.set('#fff1d6').lerp(new Color('#9db4ff'), n); lamp.intensity = lerp(14, 0, n); glow.intensity = lerp(0, 16, n); accent.emissive.copy(accent.color); accent.emissiveIntensity = n * .5; signFace.emissiveIntensity = n * .6;
     const H = 2.38; ribs.forEach((r, i) => { r.position.y = Math.min(TOP, H - i * RH + (1 - n) * 2.55 - .02); r.visible = r.position.y < TOP });
     closed.scale.setScalar(Math.max(.001, back(clamp((night - .8) / .2)))); closed.rotation.z = Math.sin(time * 1.6) * .04;
-    sunBall.position.set(3.4, lerp(6.6, -4, n), -4); moon.position.set(lerp(6.5, 3.4, n), lerp(-2, 6.7, n), -4); moon.scale.setScalar(n || .001);
+    sunBall.position.set(3.4, lerp(6.6, -9, n), -4); sunBall.visible = n < .97; moon.position.set(lerp(6.5, 3.4, n), lerp(-2, 6.7, n), -4); moon.visible = n > .03; moon.scale.setScalar(n || .001);
     stars.forEach((s, i) => s.material.opacity = n * (.55 + .45 * Math.sin(time * 1.5 + i * 2)));
     const b = clamp((time - bounce) / .7), pop = b < 1 ? 1 + Math.sin(b * Math.PI * 3) * .07 * (1 - b) : 1; shop.scale.set(2 - pop, pop, 2 - pop); 
     roof.rotation.y = Math.sin(time * .7) * .45; roof.position.y = 3.72 + Math.abs(Math.sin(time * 1.1)) * .06; const grow = still ? 1 : back(clamp((time - bounce) / .6)); roof.scale.setScalar(Math.max(.001, grow) * 1.02);
