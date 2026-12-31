@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+// Day from 7 am to 7 pm on the visitor's clock, night after that. A choice made with the switch wins.
+{ let m; try { m = localStorage.getItem('mode') } catch {} const h = new Date().getHours();
+  document.documentElement.dataset.mode = m === 'day' || m === 'night' ? m : h < 7 || h >= 19 ? 'night' : 'day' }
+</script>
 <title>David Grateful | Websites and apps for Nigerian businesses</title>
 <meta name="description" content="Websites, online shops and apps for Nigerian businesses. Fixed prices in naira, agreed before work begins.">
 <meta property="og:type" content="website">
@@ -105,7 +110,7 @@ nav a{display:flex;align-items:center;min-height:44px;color:#fff;font-weight:600
 .tier .btn{margin:0 2px}
 .tier ul{list-style:none;margin:0;padding:18px 12px 16px}.tier li{position:relative;padding:6px 0 6px 28px}
 .tier li::before{content:"";position:absolute;left:3px;top:12px;width:13px;height:7px;border:solid var(--link);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
-@media(prefers-color-scheme:dark){.tier .btn{background:#f3f5fb;color:#0f1424}}
+:root[data-mode=night] .tier .btn{background:#f3f5fb;color:#0f1424}
 .larger{margin-top:56px}
 .larger ul{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
 .larger li{display:grid;grid-template-columns:1.1fr 2.2fr 1.1fr 160px;gap:6px 24px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
@@ -163,6 +168,19 @@ footer{padding:44px 0 110px;color:var(--soft)}footer b{color:var(--ink);font-siz
   .larger li{grid-template-columns:minmax(0,1fr)}.larger p{grid-row:auto}
 }
 
+/* ---- day and night ---- */
+:root[data-mode=day]{color-scheme:light}:root[data-mode=night]{color-scheme:dark}
+:root[data-mode=night] .hero{--cobalt:#0b1540}
+.mode{flex:none;position:relative;width:68px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.mode::before{content:"";position:absolute;inset:5px 0;border-radius:99px;background:#ffffff30;box-shadow:inset 0 0 0 1.5px #ffffff8c;transition:background .3s}
+.mode i{position:absolute;top:9px;left:4px;width:26px;height:26px;border-radius:50%;background:#ffd84a;overflow:hidden;transition:transform .5s cubic-bezier(.2,.9,.3,1.3),background .4s}
+.mode i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#26325f;transform:translate(26px,-10px);transition:transform .5s}
+.mode[aria-checked=true] i{transform:translateX(34px);background:#fff6d6}.mode[aria-checked=true] i::after{transform:translate(9px,-5px)}
+.mode:hover::before{background:#ffffff4d}
+html,body{overflow-x:clip}
+@media(max-width:640px){.hero nav{gap:12px}.hero nav b,.hero nav a{white-space:nowrap}.hero nav b{font-size:18px}.hero nav a{font-size:15px}.mode{width:60px}.mode[aria-checked=true] i{transform:translateX(26px)}}
+@media(max-width:350px){.hero nav a:last-child{display:none}}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 /* ---- movement and depth ---- */
 .hero{background:var(--sky,var(--cobalt))}
 .view{position:relative}
@@ -224,7 +242,7 @@ details::details-content{height:0;overflow:clip;transition:height .35s cubic-bez
 
 <header class="hero">
 <div class="wrap">
-<nav aria-label="Main"><b>David Grateful</b><a href="#work">Work</a><a href="#prices">Prices</a><a href="#how">How it works</a><a href="#questions">Questions</a><a href="#brief">Start a project</a></nav>
+<nav aria-label="Main"><b>David Grateful</b><a href="#work">Work</a><a href="#prices">Prices</a><a href="#how">How it works</a><a href="#questions">Questions</a><button type="button" class="mode" id="mode" role="switch" aria-checked="false" aria-label="Night mode" title="Switch between day and night"><i></i></button><a href="#brief">Start a project</a></nav>
 <div class="stage">
 <div class="say">
 <h1>Your shop closes at 7. Your website keeps selling.</h1>
@@ -409,6 +427,22 @@ preview(); payback(); brief(); ready = true;
 // ---- movement ----
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement, hero = document.querySelector('.hero');
 
+// ---- day and night ---- the switch turns the whole page and the shop together
+let setShop = null;
+const showMode = m => { root.dataset.mode = m; $('mode').setAttribute('aria-checked', m === 'night') };
+showMode(root.dataset.mode);
+const saved = () => { try { return localStorage.getItem('mode') } catch { return null } };
+const changeMode = async m => {
+  if (!document.startViewTransition || calm) { showMode(m); setShop?.(m === 'day'); return }
+  const b = $('mode').getBoundingClientRect(), x = b.left + b.width / 2, y = Math.max(0, b.top + b.height / 2);
+  const t = document.startViewTransition(() => { showMode(m); setShop?.(m === 'day') });
+  try { await t.ready; root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${Math.hypot(innerWidth, innerHeight) * 1.1}px at ${x}px ${y}px)`] }, { duration: 750, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' }) } catch {}
+};
+$('mode').addEventListener('click', () => { const m = root.dataset.mode === 'night' ? 'day' : 'night'; try { localStorage.setItem('mode', m) } catch {} changeMode(m) });
+// Someone reading at 7 sees the page change over, unless they picked a side
+let clockSide = new Date().getHours() < 7 || new Date().getHours() >= 19;
+setInterval(() => { const h = new Date().getHours(), n = h < 7 || h >= 19; if (n === clockSide) return; clockSide = n; const m = n ? 'night' : 'day'; if (!saved() && root.dataset.mode !== m) changeMode(m) }, 20000);
+
 // The 3D shop loads after the page is usable. The flat phone stays if 3D is missing or data saver is on.
 if (!navigator.connection?.saveData) addEventListener('load', async () => {
   try {
@@ -418,10 +452,11 @@ if (!navigator.connection?.saveData) addEventListener('load', async () => {
     root.classList.add('is3d'); shop = made;
     $('world').addEventListener('webglcontextlost', () => { shop.run(false); shop = null; root.classList.remove('is3d') }); preview();
     let open = true, paused = calm, inView = true, chosen = false;
+    setShop = o => { chosen = true; set(o) };
     const go = () => shop?.run(!paused && inView && !document.hidden);
     const set = o => { open = o; $('open').textContent = o ? 'Close the shop' : 'Open the shop'; shop?.night(!o) };
     set(!calm); if (!calm) setTimeout(() => chosen || set(false), 2600);
-    $('open').addEventListener('click', () => { chosen = true; set(!open) });
+    $('open').addEventListener('click', () => setShop(!open));
     if (calm) $('pause').hidden = true;
     $('pause').addEventListener('click', () => { paused = !paused; root.classList.toggle('still', paused); $('pause').textContent = paused ? 'Play movement' : 'Pause movement'; go() });
     new IntersectionObserver(([e]) => { inView = e.isIntersecting; go() }).observe($('world'));
