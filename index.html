@@ -12,199 +12,189 @@
 <meta name="twitter:card" content="summary_large_image">
 <title>David Grateful | Websites and apps for Nigerian businesses</title>
 <meta name="description" content="Websites, online shops and apps for Nigerian businesses. Fixed prices in naira, agreed before work begins.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Paytone+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1437);--ink:light-dark(#10183f,#f3f5ff);--soft:light-dark(#4a5273,#bcc5ec);--line:light-dark(#ccd2ea,#34407a);--tint:light-dark(#ffefb8,#1b2759);--blue:#1c3cb8;--red:#c92f22;--sun:#ffc928;--link:light-dark(#1c3cb8,#ffc928);--frame:light-dark(#10183f,#4a5aa8)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e12);--mist:light-dark(#f3f4f6,#17191f);--card:light-dark(#fff,#1f222a);--ink:light-dark(#111216,#f5f6f8);--soft:light-dark(#545864,#b4b8c4);--line:light-dark(#e4e6eb,#2e323c);--blue:#1257c9;--lime:#d9f75c;--dark:#141519;--link:light-dark(#1257c9,#8fc0ff)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Paytone One",Figtree,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
-h2{font-size:clamp(30px,4.6vw,46px);max-width:20ch}h3{font-size:22px}p{margin:0;max-width:64ch}
-a{color:var(--link)}
-.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}.in{max-width:1180px;margin:auto}
-.lead{font-size:19px;color:var(--soft);margin-top:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border:0;border-radius:8px;background:var(--sun);color:#10183f;font:800 17px Figtree,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
-.btn:hover{background:#ffd95f}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.blue{background:var(--blue);color:#fff}.blue :focus-visible{outline-color:var(--sun)}
-/* shop-sign price cards */
-.tier{padding:0 0 26px;border:3px solid var(--frame);overflow:clip;background:var(--bg)}
-.tier.top{padding:0 0 34px;border-color:var(--sun)}
-.tier>*{margin-left:24px;margin-right:24px}.tier.tier>ul{margin-left:24px;margin-right:24px}.tier>span:not(.tag){display:block}
-.tier>.sign{margin:0 0 16px;padding:18px 24px;background:#10183f;color:#fff;border-bottom:8px solid var(--red);display:block}
-.tier.top>.sign{background:var(--sun);color:#10183f;border-color:#d79f0c}
-.sign .pr{margin:6px 0 0}.sign .tag{background:#10183f;color:#fff;margin:0 0 10px}
-.tier.tier .btn{width:calc(100% - 48px)}
-.acts{display:flex;flex-wrap:wrap;gap:12px}
-.btn.ghost{background:transparent;color:#fff;border:2px solid #fff}.btn.ghost:hover{background:#ffffff22}
-.calc :focus-visible{outline-color:#10183f}
-.chat{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 6px 20px #10183f55;border:2px solid #10183f;border-radius:99px}
-.chat[hidden]{display:none}
-footer .in{padding-bottom:64px}footer a{color:#ffc928}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(38px,6.4vw,76px)}h2{font-size:clamp(30px,4.4vw,50px)}h3{font-size:23px}p{margin:0;max-width:62ch}a{color:var(--link)}
+h2 em,h1 em{font-style:normal;color:var(--soft)}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}section{padding:clamp(48px,7vw,96px) 0}
+.top{text-align:center;max-width:720px;margin:0 auto 44px}.top p{margin:14px auto 0;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:8px 24px;border:0;border-radius:99px;background:var(--lime);color:#111216;font:700 16px "Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{filter:brightness(1.06)}.btn:has(i){padding-right:8px}
+.btn i,.shot i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#111216;flex:none}
+svg{fill:none;stroke:#fff;stroke-width:2;width:18px;height:18px}
+.ink{background:linear-gradient(#2c2d33,#141519);color:#fff;box-shadow:inset 0 1px 2px #ffffff55,0 4px 12px #0003}
+.pill{display:inline-block;padding:4px 14px;border-radius:99px;background:var(--card);color:var(--ink);font-size:14px;font-weight:600}
+:focus-visible{outline:3px solid #e0452f;outline-offset:3px}
+
+/* opening */
+.hero{margin:10px;border-radius:28px;color:#fff;text-align:center;overflow:hidden;background:radial-gradient(60% 22% at 8% 88%,#ffffffb0,#fff0 70%),radial-gradient(50% 20% at 92% 80%,#ffffff90,#fff0 70%),radial-gradient(80% 25% at 55% 104%,#fff,#fff0 70%),linear-gradient(#0a3f9e,#1565d0 55%,#4a9fe4)}
+.hero :focus-visible{outline-color:var(--lime)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px}
+nav b{font-size:20px;letter-spacing:-.03em}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:5px;border-radius:99px;background:#ffffff1f}
+nav ul a{display:flex;align-items:center;min-height:40px;padding:0 16px;border-radius:99px;color:#fff;font-size:15px;font-weight:600;text-decoration:none}nav ul a:hover{background:#ffffff2b}
+nav .btn{min-height:44px;font-size:15px;padding:6px 20px}
+.hero h1{margin:clamp(28px,5vw,60px) auto 0;padding:0 20px;max-width:15ch}.hero h1 em{color:#bfe0ff}
+.hero>p{margin:20px auto 28px;padding:0 24px;max-width:58ch;color:#eef6ff}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:0 20px}
+.glass{background:#06275f66;color:#fff}
+.hero small{display:block;margin-top:16px;font-size:15px}
+.fan{display:flex;justify-content:center;align-items:center;margin:44px 0 0;padding:14px 0 72px;perspective:1100px}
+.fan img{flex:none;width:clamp(190px,23vw,300px);height:auto;aspect-ratio:4/3;object-fit:cover;margin:0 -8px;border:6px solid #fff;border-radius:18px;box-shadow:0 18px 40px #03183f55}
+.fan img:nth-child(1){transform:rotateY(38deg) translateY(-18px)}.fan img:nth-child(2){transform:rotateY(22deg) translateY(2px)}
+.fan img:nth-child(3){transform:scale(1.08) translateY(14px);z-index:1}
+.fan img:nth-child(4){transform:rotateY(-22deg) translateY(2px)}.fan img:nth-child(5){transform:rotateY(-38deg) translateY(-18px)}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.bx{background:var(--mist);border-radius:24px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.bx strong{display:block;font-size:clamp(34px,3.8vw,48px);font-weight:600;letter-spacing:-.04em;line-height:1.05}
+.bx p{color:var(--soft);font-size:16px}
+.bx.wide{grid-column:span 2}.bx.blue{background:var(--blue);color:#fff}.bx.lime{background:var(--lime);color:#111216}.bx.dark{background:var(--dark);color:#fff}
+.bx.blue p,.bx.dark p{color:#fff}.bx.lime p{color:#111216}
+
+/* work */
+.work{background:var(--mist)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.pj{grid-column:span 2;background:var(--card);border-radius:24px;padding:10px 10px 22px}.pj.lg{grid-column:span 3}
+.pj>div{padding:18px 12px 0}.pj h3{margin:10px 0 6px}.pj p{color:var(--soft);font-size:16px}.pj .pill{background:var(--mist)}.pj.lime .pill{background:var(--lime);color:#111216}
+.shot{position:relative;display:block;border-radius:16px;overflow:hidden}
+.shot img{display:block;width:100%;height:auto}
+.shot i{position:absolute;right:12px;bottom:12px;width:46px;height:46px;border:3px solid #fff}
+
+/* what else */
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.big>div{background:var(--mist);border-radius:24px;padding:28px}
+.big h3{margin-top:0}.big strong{display:block;margin:28px 0 8px;font-size:28px;letter-spacing:-.03em;font-weight:600}.big p{color:var(--soft);font-size:16px}
+.big>div:nth-child(2){background:var(--dark);color:#fff}.big>div:nth-child(2) p{color:#d5d7de}
+
+/* pricing */
+.prices{background:var(--mist)}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.tier{background:var(--card);border-radius:30px;padding:10px;box-shadow:0 20px 40px -24px #0004}
+.tier .panel{border-radius:22px;background:var(--mist);padding:18px 20px}
+.tier.best .panel{background:linear-gradient(120deg,light-dark(#dcd8f2,#342d5c),light-dark(#cfe4f4,#1c3f5c))}
+.tier h3{display:inline-block;font-size:15px;letter-spacing:0;background:var(--card);border-radius:99px;padding:6px 16px}
+.tier .rec{float:right;background:var(--lime);color:#111216;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700}
+.tier .pr{margin-top:44px;font-size:clamp(34px,3.8vw,46px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.tier .when{display:block;padding:18px 12px}
+.tier .btn{width:100%}
+.tier ul{list-style:none;margin:0;padding:24px 12px 14px}
+.tier li{display:flex;gap:10px;padding:6px 0;font-size:16px}.tier li::before{content:"✓";color:var(--link);font-weight:700}
+.note{margin:28px auto 0;text-align:center;color:var(--soft);font-size:16px}
+
+/* calculator, steps */
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.panelbox{border-radius:28px;background:var(--mist);padding:clamp(22px,4vw,40px)}
+label{display:block;margin-top:18px;font-weight:600;font-size:15px}
+input,select,textarea{width:100%;margin-top:6px;min-height:52px;padding:10px 16px;border:1px solid #c9ccd4;border-radius:14px;background:#fff;color:#111216;font:500 17px "Plus Jakarta Sans",system-ui,sans-serif;color-scheme:light}
+.ans{border-radius:28px;padding:clamp(26px,4vw,48px);background:var(--blue);color:#fff;display:flex;flex-direction:column;justify-content:center}
+.ans output{font-size:clamp(52px,8vw,96px);font-weight:600;letter-spacing:-.05em;line-height:1.05;margin:8px 0 16px;color:var(--lime)}
+.how{background:var(--dark);color:#fff;border-radius:28px;margin:0 10px}.how .top p{color:#c9ccd4}.how :focus-visible{outline-color:var(--lime)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:0 0 40px}
+.steps li{background:#22242b;border-radius:22px;padding:24px}.steps p{margin-top:10px;color:#c9ccd4;font-size:16px}
+.how h3.k{font-size:18px;margin:0 0 10px}
+.pay{display:flex;gap:6px;margin-bottom:24px;color:#111216}.pay div{background:var(--lime);border-radius:16px;padding:16px;font-size:15px}.pay div+div{background:#fff}.pay div+div+div{background:#cfe0ff}
+.pay b{display:block;font-size:30px;letter-spacing:-.03em;line-height:1.1}
+
+/* questions */
+.qg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:start}
+.qs details{background:var(--mist);border-radius:18px;margin-bottom:10px;padding:0 22px}
+summary{padding:18px 0;font-weight:600;cursor:pointer}details p{padding-bottom:20px;color:var(--soft)}
+.fold{margin-top:28px;border:1px solid var(--line);border-radius:18px;padding:0 22px}
+.dd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-bottom:20px}.dd ul{padding-left:20px}.dd li{padding:5px 0}.dd h3{font-size:19px}
+
+/* brief */
+.brief{margin:0 10px;border-radius:28px;background:linear-gradient(150deg,#0a3f9e,#1565d0);color:#fff}.brief .top p{color:#e6f1ff}.brief :focus-visible{outline-color:var(--lime)}
+.msg{background:#fff;color:#111216;border-radius:24px;padding:28px;align-self:start;margin-top:18px}.msg pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;margin:14px 0 22px}.msg .btn{width:100%;margin-top:10px}
+footer{padding:48px 0 110px;color:var(--soft);font-size:16px}footer b{display:block;color:var(--ink);font-size:clamp(34px,8vw,84px);letter-spacing:-.05em;line-height:1.1;margin-bottom:12px}
+.chat{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 8px 24px #0005;min-height:50px}.chat[hidden]{display:none}
+
+@media(max-width:960px){nav ul{display:none}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.tiers{grid-template-columns:minmax(0,1fr);max-width:460px;margin:auto}.tier.best{order:-1}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.pj,.pj.lg{grid-column:span 3}}
+@media(max-width:760px){.cg,.qg,.big,.dd{grid-template-columns:minmax(0,1fr)}.tier .pr{margin-top:24px}
+.grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 8px;scroll-padding:0 20px}.pj{flex:0 0 84%;scroll-snap-align:start}}
+@media(max-width:480px){.steps,.bento{grid-template-columns:minmax(0,1fr)}.bx.wide{grid-column:auto}.bx{gap:16px}.pay div{padding:12px 10px;font-size:14px}.pay b{font-size:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
-<style>
-.hero{background:#1c3cb8;color:#fff;overflow:hidden}
-nav{display:flex;gap:6px 24px;align-items:center;padding:16px max(5vw,18px);max-width:1310px;margin:auto}
-nav b{font:400 21px "Paytone One",sans-serif;margin-right:auto}
-nav a{color:#fff;text-decoration:none;font-weight:700;font-size:16px;min-height:44px;display:flex;align-items:center}nav a:hover{text-decoration:underline}
-.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center;max-width:1310px;margin:auto;padding-left:max(5vw,18px)}
-.hg h1{font-size:clamp(36px,5vw,60px)}.hg p{font-size:19px;margin:18px 0 26px;color:#e6ebff;max-width:46ch}
-.hg small{display:block;margin-top:14px;font-size:15px;color:#d5ddff}
-.hg svg{display:block;width:100%}
-@media(max-width:820px){.hg{grid-template-columns:minmax(0,1fr);padding-top:14px;padding-right:0}.hg>div{padding-right:18px}}
-@media(max-width:560px){nav a:not(:last-child){display:none}}
-</style>
 <header class="hero">
-<nav><b>David Grateful</b><a href="#work">Work</a><a href="#packages">Prices</a><a href="#payment">How it works</a><a href="#questions">Questions</a><a href="#brief">Start a project</a></nav>
-<div class="hg">
-<div>
-<h1>Your shop closes at 7. Your website keeps selling.</h1>
+<nav><b>David Grateful</b><ul><li><a href="#work">Work</a></li><li><a href="#packages">Prices</a></li><li><a href="#payment">How it works</a></li><li><a href="#questions">Questions</a></li></ul><a class="btn" href="#brief">Start a project</a></nav>
+<h1>Your shop closes at 7. <em>Your website keeps selling.</em></h1>
 <p>I design and build websites, online shops and apps for Nigerian businesses. Fixed prices in naira, agreed before any work begins.</p>
-<div class="acts"><a class="btn" href="https://wa.me/2349123936642?text=Hello%20David%2C%20I%20want%20to%20ask%20about%20a%20website." target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn ghost" href="#work">See my work</a></div>
+<div class="acts"><a class="btn" href="https://wa.me/2349123936642?text=Hello%20David%2C%20I%20want%20to%20ask%20about%20a%20website." target="_blank" rel="noopener">Chat on WhatsApp <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></i></a><a class="btn glass" href="#packages">See prices</a></div>
 <small>Websites start at ₦250,000.</small>
-</div>
-<svg viewBox="0 0 640 560" role="img" aria-label="A shop with its shutter down at night while a phone in front shows a new paid order">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1c3cb8"/><stop offset="1" stop-color="#1c3cb8"/></linearGradient><clipPath id="sh"><rect x="66" y="222" width="300" height="258"/></clipPath></defs>
-<rect width="640" height="560" fill="url(#g)"/>
-<circle cx="545" cy="82" r="36" fill="#fff3c4"/><circle cx="530" cy="72" r="33" fill="#2440bb"/>
-<path d="M0 300h60v-70h80v40h90V180h110v60h90v-90h90v80h120v330H0z" fill="#2a47bf"/>
-<g fill="#5f77e0"><path d="M455 175h14v18h-14zM485 175h14v18h-14zM455 210h14v18h-14zM565 250h14v18h-14zM600 250h14v18h-14z"/></g>
-<path d="M0 480h640v80H0z" fill="#132a86"/>
-<path d="M30 480h390l50 34H10z" fill="#0e2070"/>
-<path d="M40 190h352v290H40z" fill="#f4f6ff"/><path d="M352 190h40v290h-40z" fill="#c9d1f3"/>
-<g clip-path="url(#sh)"><path d="M66 222h300v258H66z" fill="#e23a2c"/>
-<path d="M66 240h300M66 262h300M66 284h300M66 306h300M66 328h300M66 350h300M66 372h300M66 394h300M66 416h300M66 438h300M66 460h300" stroke="#b72a1f" stroke-width="5"/><path d="M66 222h300v16H66z" fill="#8f1f17"/></g>
-<path d="M26 96h380v104H26z" fill="#ffc928"/><path d="M26 188h380v12H26z" fill="#d79f0c"/><path d="M36 106h360v74H36z" fill="none" stroke="#10183f" stroke-width="3"/>
-<text x="216" y="157" text-anchor="middle" font-family="Paytone One,sans-serif" font-size="40" fill="#10183f">Your business</text>
-<path d="M150 300l38-34 38 34" fill="none" stroke="#10183f" stroke-width="3"/><rect x="118" y="300" width="140" height="56" rx="4" fill="#fff"/><text x="188" y="337" text-anchor="middle" font-family="Paytone One,sans-serif" font-size="26" fill="#e23a2c">Closed</text>
-<path d="M340 512h260l24 22H320z" fill="#0b1959"/>
-<rect x="366" y="176" width="214" height="346" rx="28" fill="#10183f"/><path d="M566 186q14 6 14 24v280q0 22-14 30z" fill="#33407f"/>
-<rect x="378" y="188" width="188" height="322" rx="18" fill="#fff"/>
-<text x="472" y="228" text-anchor="middle" font-family="Paytone One,sans-serif" font-size="30" fill="#10183f">11:42 pm</text>
-<rect x="388" y="246" width="168" height="104" rx="10" fill="#ffc928"/>
-<g font-family="Figtree,sans-serif" fill="#10183f"><text x="402" y="274" font-size="16" font-weight="800">New order</text><text x="402" y="308" font-size="28" font-weight="800">₦45,000</text><text x="402" y="334" font-size="15" font-weight="500">Paid by transfer</text></g>
-<rect x="388" y="362" width="168" height="62" rx="10" fill="#e4e9ff"/><g font-family="Figtree,sans-serif" fill="#10183f"><text x="402" y="388" font-size="15" font-weight="800">New enquiry</text><text x="402" y="411" font-size="14">“Do you deliver?”</text></g>
-<rect x="388" y="436" width="168" height="58" rx="10" fill="#e4e9ff"/><g font-family="Figtree,sans-serif" fill="#10183f"><text x="402" y="461" font-size="15" font-weight="800">Booking</text><text x="402" y="483" font-size="14">Saturday, 10 am</text></g>
-</svg>
-</div>
+<div class="fan" aria-hidden="true"><img src="work/blue.jpg" alt="" width="960" height="600"><img src="work/savory.jpg" alt="" width="960" height="600"><img src="work/onmark.jpg" alt="" width="960" height="600"><img src="work/bify.jpg" alt="" width="960" height="600"><img src="work/raid-shooter.jpg" alt="" width="960" height="600"></div>
 </header>
 <main>
-<style>
-.wk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 24px;margin-top:40px}
-.wk article{grid-column:span 2;display:flex;flex-direction:column;align-items:flex-start}.wk article.lg{grid-column:span 3}
-.wk img{display:block;width:100%;height:auto;border:8px solid var(--frame);border-radius:8px;background:var(--frame)}
-.wk h3{margin-top:16px}.wk p{margin-top:6px;color:var(--soft)}.wk .kind{font-weight:800;color:var(--ink)}
-.wk a{display:inline-flex;align-items:center;min-height:44px;font-weight:800}
-@media(max-width:860px){.wk article,.wk article.lg{grid-column:span 6}}
-@media(max-width:560px){.wk{gap:28px}.wk article:not(.lg){display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:14px;align-content:start;justify-items:start}.wk article:not(.lg) img{grid-row:1/span 4;border-width:4px;aspect-ratio:1;object-fit:cover}.wk article:not(.lg)>*:not(img){grid-column:2}.wk article:not(.lg) h3{margin-top:0}}
-</style>
-<section class="band" id="work"><div class="in">
-<h2>Things I have built</h2>
-<p class="lead">Open them on your phone and judge for yourself.</p>
-<div class="wk">
-<article class="lg"><img src="work/onmark.jpg" alt="onMark home page with a 3D house" width="960" height="600" loading="lazy"><h3>onMark</h3><p class="kind">My own product</p><p>Rent, tenants and receipts for Nigerian landlords, in one app that works on any phone.</p><a href="https://on-mark.vercel.app/" target="_blank" rel="noopener">Visit onMark</a></article>
-<article class="lg"><img src="work/savory.jpg" alt="Savory food app showing meals with prices and a map around Uturu" width="960" height="600" loading="lazy"><h3>Savory</h3><p class="kind">My own product, now in demo</p><p>Food from places around ABSU, Uturu, with live delivery tracking.</p><a href="https://savory-absu.vercel.app/" target="_blank" rel="noopener">Visit Savory</a></article>
-<article><img src="work/bify.jpg" alt="BIFY website home page" width="960" height="600" loading="lazy"><h3>BIFY</h3><p class="kind">Client website</p><p>A marketplace site. I helped with web design and ideas, and ran its projects and social media.</p><a href="https://www.bify.io" target="_blank" rel="noopener">Visit BIFY</a></article>
-<article><img src="work/raid-shooter.jpg" alt="Raid Shooter game screen" width="960" height="600" loading="lazy"><h3>Raid Shooter</h3><p class="kind">My own game</p><p>A free arcade shooter that runs in the browser, with a leaderboard.</p><a href="https://raidshooter.xyz" target="_blank" rel="noopener">Play Raid Shooter</a></article>
-<article><img src="work/blue.jpg" alt="Blue app home page" width="960" height="600" loading="lazy"><h3>Blue</h3><p class="kind">My own product</p><p>An assistant for tokenized assets. You ask in plain English and approve before anything moves.</p><a href="https://blueai-pi.vercel.app/" target="_blank" rel="noopener">Visit Blue</a></article>
+
+<section><div class="wrap">
+<div class="top"><h2>Customers check you out <em>before they pay you</em></h2><p>Someone hears your name, searches for it, and decides in a minute or two whether you are serious.</p></div>
+<div class="bento">
+<div class="bx wide blue"><h3>It earns trust</h3><p>Your own web address, real photos and clear terms show people you are a business they can safely pay.</p></div>
+<div class="bx"><h3>It saves your time</h3><p>Answer “How much?” and “Where are you?” once. The people who message you are closer to buying.</p></div>
+<div class="bx lime"><strong>₦250,000</strong><p>Where websites start. Ready in about 1 week.</p></div>
+<div class="bx"><h3>It belongs to you</h3><p>A social page can be hacked or restricted. Your domain and website stay in your name.</p></div>
+<div class="bx dark"><strong>60 / 40</strong><p>Pay 60% to begin a website, and 40% after you approve it.</p></div>
+<div class="bx wide" id="about"><h3>Who you are dealing with</h3><p>I am David Grateful, and I design and build the work myself. I have worked as a product designer at Itex on Payvice, a payments app. I also started in marketing and community work, so I think about how your customers will find your site.</p></div>
 </div></div></section>
 
-
-<style>
-.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:44px}
-.why div{border-top:3px solid var(--ink);padding-top:18px}.why p{margin-top:10px;color:var(--soft)}
-@media(max-width:760px){.why{grid-template-columns:minmax(0,1fr);gap:28px}}
-</style>
-<section class="band"><div class="in">
-<h2>Customers check you out before they pay you</h2>
-<p class="lead">Someone hears your name, searches for it, and decides in a minute or two whether you are serious. A good website answers for you when you are not there.</p>
-<div class="why">
-<div><h3>It earns trust</h3><p>Your own web address, real photos and clear terms show people you are a business they can safely pay.</p></div>
-<div><h3>It saves your time</h3><p>Answer “How much?” and “Where are you?” once. The people who message you are closer to buying.</p></div>
-<div><h3>It belongs to you</h3><p>A social page can be hacked or restricted. Your domain and website stay in your name.</p></div>
+<section class="work" id="work"><div class="wrap">
+<div class="top"><h2>Things <em>I have built</em></h2><p>Open them on your phone and judge for yourself.</p></div>
+<div class="grid">
+<article class="pj lg lime"><a class="shot" href="https://on-mark.vercel.app/" target="_blank" rel="noopener" aria-label="Visit onMark"><img src="work/onmark.jpg" alt="onMark home screen" width="960" height="600" loading="lazy"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></i></a><div><span class="pill">My own product</span><h3>onMark</h3><p>Rent, tenants and receipts for Nigerian landlords, in one app that works on any phone.</p></div></article>
+<article class="pj lg"><a class="shot" href="https://savory-absu.vercel.app/" target="_blank" rel="noopener" aria-label="Visit Savory"><img src="work/savory.jpg" alt="Savory home screen" width="960" height="600" loading="lazy"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></i></a><div><span class="pill">My own product, in demo</span><h3>Savory</h3><p>Food from places around ABSU, Uturu, with live delivery tracking.</p></div></article>
+<article class="pj "><a class="shot" href="https://www.bify.io" target="_blank" rel="noopener" aria-label="Visit BIFY"><img src="work/bify.jpg" alt="BIFY home screen" width="960" height="600" loading="lazy"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></i></a><div><span class="pill">Client website</span><h3>BIFY</h3><p>A marketplace site. I helped with web design and ideas, and ran its projects and social media.</p></div></article>
+<article class="pj "><a class="shot" href="https://raidshooter.xyz" target="_blank" rel="noopener" aria-label="Play Raid Shooter"><img src="work/raid-shooter.jpg" alt="Raid Shooter home screen" width="960" height="600" loading="lazy"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></i></a><div><span class="pill">My own game</span><h3>Raid Shooter</h3><p>A free arcade shooter that runs in the browser, with a leaderboard.</p></div></article>
+<article class="pj "><a class="shot" href="https://blueai-pi.vercel.app/" target="_blank" rel="noopener" aria-label="Visit Blue"><img src="work/blue.jpg" alt="Blue home screen" width="960" height="600" loading="lazy"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></i></a><div><span class="pill">My own product</span><h3>Blue</h3><p>An assistant for tokenized assets. You ask in plain English and approve before anything moves.</p></div></article>
 </div></div></section>
 
-<style>
-.tiers{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:18px;align-items:center;margin-top:44px}
-.tier{border-radius:8px}
-.tier.top{background:var(--blue);color:#fff}
-.tier .pr{font:400 clamp(32px,3.6vw,42px)/1.1 "Paytone One",sans-serif;margin:12px 0 6px}
-.tier ul{padding:0;margin:20px 0 24px;list-style:none}.tier li{padding:9px 0;border-top:1px solid var(--line)}.top li{border-color:#5b74dc}
-.tag{display:inline-block;font-weight:800;font-size:15px;padding:4px 12px;border-radius:4px;margin-bottom:14px}
-.tier .btn{width:100%}.tier:not(.top) .btn{background:var(--ink);color:var(--bg)}
-.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:64px}
-.big div{border-top:3px solid var(--red);padding-top:18px}.big strong{display:block;font:400 28px/1.2 "Paytone One",sans-serif;margin:8px 0}.big p{color:var(--soft)}
-@media(max-width:860px){.tiers,.big{grid-template-columns:minmax(0,1fr)}.top{order:-1}}
-</style>
-<section class="band" id="packages"><div class="in">
-<h2>Pick the size that fits you today</h2>
-<p class="lead">You can start small and move up later. What you have already paid for gets built on, not thrown away.</p>
+<section class="prices" id="packages" style="background:var(--bg)"><div class="wrap">
+<div class="top"><h2>Pricing plans</h2><p>Start small and move up later. What you have already paid for gets built on, not thrown away.</p></div>
 <div class="tiers" id="tiers"></div>
+<p class="note">Your domain name and hosting are billed at cost and registered in your name. Monthly care is optional.</p>
+<div class="top" style="margin-top:72px"><h2>Need <em>something bigger?</em></h2></div>
 <div class="big" id="big"></div>
-<p class="lead">Your domain name and hosting are billed at cost and registered in your name. Monthly care is optional.</p>
 </div></section>
 
-<style>
-.calc{background:var(--sun);color:#10183f}.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.calc label{display:block;font-weight:700;margin-top:20px}.calc input,.calc select{width:100%;margin-top:6px}
-input,select,textarea{font:500 17px Figtree,sans-serif;min-height:50px;padding:10px 14px;border:2px solid #10183f;border-radius:8px;background:#fff;color:#10183f;color-scheme:light}
-.ans{background:#10183f;color:#fff;padding:clamp(26px,4vw,44px);border-radius:8px}.ans output{display:block;font:400 clamp(44px,7vw,76px)/1.05 "Paytone One",sans-serif;color:var(--sun);margin:8px 0 14px}
-@media(max-width:760px){.cg{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band calc"><div class="in cg">
-<div><h2>How soon would it pay for itself?</h2>
-<p style="margin-top:14px">Use your own numbers. The ones here are only an example.</p>
-<label for="c-pack">Package</label><select id="c-pack"></select>
+<section style="padding-top:0"><div class="wrap">
+<div class="top"><h2>How soon would it <em>pay for itself?</em></h2><p>Use your own numbers. The ones here are only an example.</p></div>
+<div class="cg"><div class="panelbox">
+<label for="c-pack" style="margin-top:0">Package</label><select id="c-pack"></select>
 <label for="c-profit">Your profit on one sale (₦)</label><input id="c-profit" type="number" inputmode="numeric" min="1" step="500" value="15000">
 <label for="c-extra">Extra sales a month you think it could bring</label><input id="c-extra" type="number" inputmode="numeric" min="1" value="10">
-</div>
-<div class="ans" aria-live="polite"><span>It covers its cost in about</span><output id="c-out"></output><p id="c-note"></p></div>
+</div><div class="ans" aria-live="polite"><span>It covers its cost in about</span><output id="c-out"></output><p id="c-note"></p></div></div>
 </div></section>
 
-<style>
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:44px 0 56px;padding:0;list-style:none}
-.steps li{border-top:3px solid var(--sun);padding-top:16px}.steps p{margin-top:8px;color:#dfe5ff}
-.pay{display:flex;border-radius:8px;overflow:hidden;color:#10183f;margin:12px 0 26px}.pay div{padding:18px;background:var(--sun)}.pay div+div{background:#fff}.pay div+div+div{background:#cdd7ff}
-.pay b{display:block;font:400 28px/1.1 "Paytone One",sans-serif}
-@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}.pay div{padding:14px 10px;font-size:15px}}
-</style>
-<section class="band blue" id="payment"><div class="in">
-<h2>You see the work before you finish paying</h2>
+<section class="how" id="payment"><div class="wrap">
+<div class="top"><h2>You see the work before you finish paying</h2></div>
 <ol class="steps">
 <li><h3>We talk</h3><p>A short call about your business, your customers and what the site must do.</p></li>
 <li><h3>We agree</h3><p>You get a written scope, price and delivery date. Nothing starts until you approve it.</p></li>
 <li><h3>I build</h3><p>You get a private link to watch progress and ask for changes along the way.</p></li>
-<li><h3>We launch</h3><p>You approve the finished site, clear the balance, then I put it live and hand you the logins.</p></li>
+<li><h3>We launch</h3><p>You approve the finished site and clear the balance, then I put it live and hand you the logins.</p></li>
 </ol>
-<h3>Websites and online shops</h3>
+<h3 class="k">Websites and online shops</h3>
 <div class="pay"><div style="width:60%"><b>60%</b>to begin</div><div style="width:40%"><b>40%</b>at launch</div></div>
-<h3>Apps and business systems</h3>
+<h3 class="k">Apps and business systems</h3>
 <div class="pay"><div style="width:40%"><b>40%</b>to begin</div><div style="width:30%"><b>30%</b>working version</div><div style="width:30%"><b>30%</b>at launch</div></div>
 </div></section>
 
-<style>
-.who{background:var(--tint)}.wg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}.wg p+p{margin-top:14px}
-@media(max-width:760px){.wg{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band who" id="about"><div class="in wg">
-<h2>Who you are dealing with</h2>
-<div><p class="lead" style="margin-top:0">I am David Grateful. I design and build the work myself, so the person you talk to is the person doing it.</p>
-<p>I have worked as a product designer at Itex on Payvice, an app for payments and transfers. I also started in marketing and community work, so I think about how your customers will find the site and what they need to read on it.</p></div>
-</div></section>
-
-<style>
- .fold,details.fold:last-child{border:0}.fold summary{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;list-style:none}.fold summary::-webkit-details-marker{display:none}.fold summary span{font-size:17px;color:var(--link)}.fold summary span::after{content:" +"}.fold[open] summary span::after{content:" −"}
-.dd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);margin-top:40px}
-.dd ul{list-style:none;margin:16px 0 0;padding:0}.dd li{padding:14px 0;border-top:1px solid var(--line)}
-.dd h3{display:inline-block;padding:8px 18px;border-radius:4px;color:#fff;background:var(--blue)}.dd div+div h3{background:#c92f22}
-@media(max-width:700px){.dd{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band"><div class="in">
-<details class="fold"><summary><h2>Before you pay any developer, me included</h2><span>Five things to do and five to avoid</span></summary>
+<section class="qs" id="questions"><div class="wrap qg">
+<div><h2>Fair questions, <em>straight answers</em></h2></div>
+<div>
+<details open><summary>I already sell on Instagram and WhatsApp. Why a website?</summary><p>Keep both. They bring people in. The website is where new customers confirm you are real, see everything you offer and find your prices without waiting for a reply. Every package has a WhatsApp button, so the chat still comes to you.</p></details>
+<details><summary>Someone offered to do it for far less. Why pay this?</summary><p>Compare what is included: who owns the domain, whether it works well on a phone, how many changes you get and who answers when something breaks. If the cheaper offer covers all of that in writing, it may be a good deal. If your budget is tight, my Starter package is the honest answer.</p></details>
+<details><summary>Can you give me a discount?</summary><p>I would rather adjust the work than the quality. Tell me your budget and I will say what can be built for it now and what can wait for a second phase.</p></details>
+<details><summary>Why do I pay part of it first?</summary><p>The deposit reserves your slot and covers the design and build time. You get a written agreement before paying, and the balance is not due until you have approved the finished work.</p></details>
+<details><summary>What will I pay after launch?</summary><p>Your domain and hosting renew every year at the provider's price, which I show you before you start. My care plan at ₦35,000 a month covers updates, backups and small changes. You can skip it and manage the site yourself.</p></details>
+<details><summary>Will the website bring me customers by itself?</summary><p>Not by itself. It turns interest into enquiries and sales, but people still need to find it through your posts, adverts, search or your signboard. I help you connect those to the site.</p></details>
+<details class="fold"><summary>Before you pay any developer, me included</summary>
 <div class="dd">
 <div><h3>Do</h3><ul>
 <li>Get the scope, price and delivery date in writing.</li>
@@ -218,35 +208,12 @@ input,select,textarea{font:500 17px Figtree,sans-serif;min-height:50px;padding:1
 <li>Choose on price alone. Rebuilding a bad site means paying twice.</li>
 <li>Believe anyone who guarantees first place on Google.</li>
 <li>Wait until everything is perfect. Launch, then improve.</li></ul></div>
-</div></details></div></section>
-
-<style>
-.qs{background:var(--tint)}.qg{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px)}
-details{border-top:2px solid var(--ink)}details:last-child{border-bottom:2px solid var(--ink)}
-summary{padding:18px 0;font-weight:800;font-size:19px;cursor:pointer}details p{padding:0 0 22px}
-@media(max-width:760px){.qg{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band qs" id="questions"><div class="in qg">
-<h2>Fair questions, straight answers</h2>
-<div>
-<details open><summary>I already sell on Instagram and WhatsApp. Why a website?</summary><p>Keep both. They bring people in. The website is where new customers confirm you are real, see everything you offer and find your prices without waiting for a reply. Every package has a WhatsApp button, so the chat still comes to you.</p></details>
-<details><summary>Someone offered to do it for far less. Why pay this?</summary><p>Compare what is included: who owns the domain, whether it works well on a phone, how many changes you get and who answers when something breaks. If the cheaper offer covers all of that in writing, it may be a good deal. If your budget is tight, my Starter package is the honest answer.</p></details>
-<details><summary>Can you give me a discount?</summary><p>I would rather adjust the work than the quality. Tell me your budget and I will say what can be built for it now and what can wait for a second phase.</p></details>
-<details><summary>Why do I pay part of it first?</summary><p>The deposit reserves your slot and covers the design and build time. You get a written agreement before paying, and the balance is not due until you have approved the finished work.</p></details>
-<details><summary>What will I pay after launch?</summary><p>Your domain and hosting renew every year at the provider's price, which I show you before you start. My care plan at ₦35,000 a month covers updates, backups and small changes. You can skip it and manage the site yourself.</p></details>
-<details><summary>Will the website bring me customers by itself?</summary><p>Not by itself. It turns interest into enquiries and sales, but people still need to find it through your posts, adverts, search or your signboard. I help you connect those to the site.</p></details>
+</div>
+</details>
 </div></div></section>
 
-<style>
-.brief{background:var(--red);color:#fff}.brief .cg{align-items:start}.brief label{display:block;font-weight:700;margin-top:18px}.brief input,.brief select,.brief textarea{width:100%;margin-top:6px}
-.msg{background:#fff;color:#10183f;border-radius:8px;padding:26px}.msg pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 17px/1.5 Figtree,sans-serif;margin:14px 0 22px}
-.msg .btn{width:100%;margin-top:10px}.msg button{background:#10183f;color:#fff}.msg button:hover{background:#2a3672}
-.brief :focus-visible{outline-color:var(--sun)}.brief>.in>p{font-size:19px;margin:14px 0 14px}
-footer{background:#10183f;color:#dfe5ff;padding:32px max(5vw,18px)}footer b{font:400 21px "Paytone One",sans-serif;color:#fff}
-</style>
-<section class="band brief" id="brief"><div class="in">
-<h2>Tell me what you want to build</h2>
-<p>Fill in what you know. I reply with questions, not pressure.</p>
+<section class="brief" id="brief"><div class="wrap">
+<div class="top"><h2>Tell me what you want to build</h2><p>Fill in what you know. I reply with questions, not pressure.</p></div>
 <div class="cg">
 <form id="f">
 <label for="b-name">Your name</label><input id="b-name" autocomplete="name">
@@ -256,13 +223,12 @@ footer{background:#10183f;color:#dfe5ff;padding:32px max(5vw,18px)}footer b{font
 <label for="b-more">Anything else I should know</label><textarea id="b-more" rows="3"></textarea>
 </form>
 <div class="msg"><h3>Your message</h3><pre id="b-out"></pre>
-<a class="btn" id="b-wa" target="_blank" rel="noopener" href="https://wa.me/">Send on WhatsApp</a>
-<button class="btn" id="b-copy" type="button">Copy message</button></div>
+<a class="btn" id="b-wa" target="_blank" rel="noopener" href="https://wa.me/2349123936642">Send on WhatsApp</a>
+<button class="btn ink" id="b-copy" type="button">Copy message</button></div>
 </div></div></section>
 </main>
 <a class="btn chat" id="chat" href="https://wa.me/2349123936642?text=Hello%20David%2C%20I%20want%20to%20ask%20about%20a%20website." target="_blank" rel="noopener">Chat on WhatsApp</a>
-<footer><div class="in"><b>David Grateful</b><p style="margin-top:6px">Websites, online shops and apps for Nigerian businesses. Prices are starting points. Your written quote confirms the final figure.</p><p style="margin-top:6px">WhatsApp <a href="https://wa.me/2349123936642">+234 912 393 6642</a></p></div></footer>
-
+<footer><div class="wrap"><b>David Grateful</b><p>Websites, online shops and apps for Nigerian businesses. Prices are starting points. Your written quote confirms the final figure.</p><p style="margin-top:8px">WhatsApp <a href="https://wa.me/2349123936642">+234 912 393 6642</a></p></div></footer>
 <script>
 {
 // WhatsApp number in international form, digits only. Also used in the two wa.me links in the page.
@@ -275,7 +241,7 @@ const packs = [
  {n:'Business system',p:2500000,big:1,t:'Staff logins, stock, invoices, bookings or records, built around how you already work.'},
  {n:'Mobile app',p:3500000,big:1,t:'Android and iPhone, with accounts, payments, notifications and an admin area.'}];
 const $ = i => document.getElementById(i), N = x => '₦' + x.toLocaleString('en-NG');
-$('tiers').innerHTML = packs.filter(k=>!k.big).map(k=>`<article class="tier${k.top?' top':''}"><div class="sign">${k.top?'<span class="tag">What I recommend</span>':''}<h3>${k.n}</h3><div class="pr">${N(k.p)}</div></div><span>${k.t}</span><ul>${k.d.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#brief" data-k="${k.n}">Choose ${k.n}</a></article>`).join('');
+$('tiers').innerHTML = packs.filter(k=>!k.big).map(k=>`<article class="tier${k.top?' best':''}"><div class="panel">${k.top?'<span class="rec">Recommended</span>':''}<h3>${k.n}</h3><div class="pr">${N(k.p)}</div></div><span class="when">${k.t}</span><a class="btn ink" href="#brief" data-k="${k.n}">Choose ${k.n}</a><ul>${k.d.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
 $('big').innerHTML = packs.filter(k=>k.big).map(k=>`<div><h3>${k.n}</h3><strong>From ${N(k.p)}</strong><p>${k.t}</p></div>`).join('');
 const opts = packs.map(k=>`<option value="${k.n}">${k.n}, ${k.big?'from ':''}${N(k.p)}</option>`).join('');
 $('c-pack').innerHTML = opts; $('b-pack').innerHTML = opts + '<option value="Not sure">Not sure yet, advise me</option>';
